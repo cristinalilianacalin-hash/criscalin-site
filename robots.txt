@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /guides/
 
 Sitemap: https://criscalin.com/sitemap.xml
