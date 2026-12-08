@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Build one search-friendly page per video, the /videos/ index and sitemap.xml.
+
+Reads videos.json (kept fresh by scripts/update_videos.py). No network, no API key.
+Runs daily from .github/workflows/update-videos.yml, right after the video sync.
+Each page carries the video title, its YouTube description as text (Google reads text,
+not video), VideoObject structured data and links to the other videos.
+"""
+import html, json, re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://criscalin.com"
+CF = '<!-- stats: cookie-free -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "c01041851cc2448a9f8bbe94a2256791"}\'></script>'
+ID_RE = re.compile(r"^[\w-]{6,20}$")
+URL_RE = re.compile(r"https?://[^\s<>\"']+")
+FALLBACK = ("A short, practical idea about people at work by Cris Calin: 20 years of leading "
+            "teams and delivery across Europe, the US and Asia. Better than yesterday.")
+
+HEAD = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="{ogtype}">
+<meta property="og:site_name" content="Cris Calin">
+<meta property="og:title" content="{ogtitle}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.vp{{max-width:880px;margin:0 auto;padding:40px var(--pad,22px) 70px}}
+.vp-nav{{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px;font-weight:600}}
+.vp-nav a{{color:inherit}}
+.vp h1{{font-size:clamp(32px,5vw,54px);font-weight:850;line-height:1.05;font-variation-settings:"wdth" 75}}
+.vp-meta{{opacity:.7;margin:10px 0 24px}}
+.vp-frame{{position:relative;width:100%;max-width:{fw};aspect-ratio:{ar};background:#000;border-radius:14px;overflow:hidden;margin:0 auto 26px}}
+.vp-frame iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
+.vp-text{{font-family:var(--serif,Georgia,serif);font-size:19px;line-height:1.55}}
+.vp-text p{{margin:0 0 14px;overflow-wrap:anywhere}}
+.vp-cta{{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}}
+.vp-list{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}}
+.vp-list a{{color:inherit;text-decoration:none;display:block}}
+.vp-list img{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}}
+.vp-list span{{display:block;margin-top:8px;font-weight:600;line-height:1.25}}
+.vp h2{{font-size:28px;margin:44px 0 16px}}
+</style>
+<script type="application/ld+json">{ld}</script>
+{cf}
+</head>
+<body>
+<main class="vp">
+<nav class="vp-nav" aria-label="Site"><a href="/">criscalin.com</a><a href="/videos/">All videos</a><a href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a></nav>
+"""
+FOOT = """</main>
+<footer class="foot">
+  <img class="foot-sig" src="/img/signature-white.png" alt="Cris Calin" width="300" height="79" loading="lazy">
+  <p class="small">&copy; {year} Cris Calin. No cookies, no ad trackers. Only anonymous visit counts.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def esc(s):
+    return html.escape(s or "", quote=True)
+
+
+def short_desc(text, n=155):
+    t = re.sub(r"\s+", " ", URL_RE.sub("", text or "")).strip()
+    t = re.sub(r"#\w+", "", t).strip() or FALLBACK
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+def paragraphs(text):
+    out = []
+    for block in re.split(r"\n\s*\n", (text or "").strip()):
+        lines = []
+        for line in block.splitlines():
+            parts, last = [], 0
+            for m in URL_RE.finditer(line):
+                parts.append(esc(line[last:m.start()]))
+                u = m.group(0).rstrip(".,);")
+                parts.append(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(u)}</a>')
+                parts.append(esc(m.group(0)[len(u):]))
+                last = m.end()
+            parts.append(esc(line[last:]))
+            lines.append("".join(parts))
+        if any(l.strip() for l in lines):
+            out.append("<p>" + "<br>".join(lines) + "</p>")
+    return "\n".join(out) or f"<p>{esc(FALLBACK)}</p>"
+
+
+def card(v):
+    return (f'<li><a href="/videos/{v["id"]}/"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" '
+            f'alt="" loading="lazy" width="480" height="360"><span>{esc(v["title"])}</span></a></li>')
+
+
+def video_page(v, is_short, others):
+    vid, title = v["id"], v["title"] or "Video by Cris Calin"
+    url = f"{SITE}/videos/{vid}/"
+    desc = short_desc(v.get("description"))
+    thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+    watch = f"https://www.youtube.com/shorts/{vid}" if is_short else f"https://www.youtube.com/watch?v={vid}"
+    ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": title,
+          "description": desc, "thumbnailUrl": [thumb],
+          "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "contentUrl": watch, "url": url,
+          "inLanguage": "en",
+          "author": {"@type": "Person", "name": "Cris Calin", "url": SITE + "/"}}
+    if v.get("published"):
+        ld["uploadDate"] = v["published"] + "T00:00:00Z"
+    head = HEAD.format(title=esc(f"{title} | Cris Calin"), desc=esc(desc), url=url, ogtype="video.other",
+                       ogtitle=esc(title), image=thumb, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+                       cf=CF, fw="420px" if is_short else "100%", ar="9/16" if is_short else "16/9")
+    body = [head,
+            f"<h1>{esc(title)}</h1>",
+            f'<p class="vp-meta">{"Short" if is_short else "Full video"} by Cris Calin'
+            + (f' &middot; <time datetime="{v["published"]}">{v["published"]}</time>' if v.get("published") else "") + "</p>",
+            f'<div class="vp-frame"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" '
+            f'title="{esc(title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>',
+            f'<div class="vp-text">{paragraphs(v.get("description"))}</div>',
+            '<div class="vp-cta"><a class="btn btn-y" href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a>'
+            f'<a class="btn btn-ghost" href="{watch}">Watch on YouTube</a></div>']
+    if others:
+        body += ["<h2>More from Cris</h2>", '<ul class="vp-list">', *map(card, others), "</ul>"]
+    body.append(FOOT.format(year=date.today().year))
+    return "\n".join(body)
+
+
+def index_page(shorts, longs):
+    url = f"{SITE}/videos/"
+    desc = ("All videos by Cris Calin: full-length talks and short, practical ideas about leaders, "
+            "teams, conflict and the people behind the job titles.")
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Videos by Cris Calin",
+          "url": url, "description": desc}
+    body = [HEAD.format(title="All videos | Cris Calin", desc=esc(desc), url=url, ogtype="website",
+                        ogtitle="All videos by Cris Calin", image=f"{SITE}/img/og-2026.jpg",
+                        ld=json.dumps(ld), cf=CF, fw="100%", ar="16/9"),
+            "<h1>All videos</h1>",
+            '<p class="vp-meta">Small steps you can use at work tomorrow. Better than yesterday.</p>']
+    if longs:
+        body += ["<h2>Full videos</h2>", '<ul class="vp-list">', *map(card, longs), "</ul>"]
+    if shorts:
+        body += ["<h2>Shorts</h2>", '<ul class="vp-list">', *map(card, shorts), "</ul>"]
+    body.append(FOOT.format(year=date.today().year))
+    return "\n".join(body)
+
+
+def sitemap(entries):
+    rows = "\n".join(f"  <url><loc>{esc(u)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>"
+                     for u, d in entries)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "\n</urlset>\n")
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or path.read_text(encoding="utf-8") != text:
+        path.write_text(text, encoding="utf-8")
+
+
+def main():
+    data = json.loads((ROOT / "videos.json").read_text(encoding="utf-8"))
+    shorts = [v for v in data.get("shorts", []) if ID_RE.match(v.get("id", ""))]
+    longs = [v for v in data.get("long", []) if ID_RE.match(v.get("id", ""))]
+    allv = [(v, False) for v in longs] + [(v, True) for v in shorts]
+    for v, is_short in allv:
+        others = ([o for o in longs if o["id"] != v["id"]][:2] + [o for o in shorts if o["id"] != v["id"]])[:6]
+        write(ROOT / "videos" / v["id"] / "index.html", video_page(v, is_short, others))
+    write(ROOT / "videos" / "index.html", index_page(shorts, longs))
+    newest = max((v.get("published", "") for v, _ in allv), default="") or None
+    entries = [(SITE + "/", newest), (SITE + "/videos/", newest)]
+    entries += [(f"{SITE}/videos/{v['id']}/", v.get("published") or None) for v, _ in allv]
+    write(ROOT / "sitemap.xml", sitemap(entries))
+    print(f"built {len(allv)} video pages")
+
+
+if __name__ == "__main__":
+    main()

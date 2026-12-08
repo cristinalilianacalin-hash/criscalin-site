@@ -14,7 +14,8 @@ HANDLE = "criscalin"
 OUT = Path(__file__).resolve().parent.parent / "videos.json"
 UA = {"User-Agent": "Mozilla/5.0 (criscalin.com video sync)", "Accept-Language": "en",
       "Cookie": "CONSENT=YES+1; SOCS=CAI"}  # skip the EU consent page
-NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+      "media": "http://search.yahoo.com/mrss/"}
 ID_RE = re.compile(r"^[\w-]{6,20}$")
 
 
@@ -66,14 +67,18 @@ def parse_feed(xml_bytes):
             continue
         out.append({"id": vid,
                     "title": clean(e.findtext("a:title", default="", namespaces=NS)),
-                    "published": e.findtext("a:published", default="", namespaces=NS)[:10]})
+                    "published": e.findtext("a:published", default="", namespaces=NS)[:10],
+                    "description": (e.findtext("media:group/media:description", default="", namespaces=NS) or "").strip()})
     return out
 
 
 def merge(fresh, old):
     seen, res = set(), []
+    old_desc = {v.get("id"): v.get("description", "") for v in old}
     for v in fresh + old:
         v["title"] = clean(v.get("title", ""))
+        if not v.get("description") and old_desc.get(v.get("id")):
+            v["description"] = old_desc[v["id"]]
         if v.get("id") in seen or not ID_RE.match(v.get("id", "")):
             continue
         seen.add(v["id"])
