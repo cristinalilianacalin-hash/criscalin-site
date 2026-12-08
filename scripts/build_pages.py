@@ -72,6 +72,12 @@ FOOT = """</main>
 """
 
 
+NEWS = ('<aside class="vp-news" style="margin:40px 0;padding:24px 26px;border-radius:14px;background:#f5c400;color:#111">'
+        '<h2 style="margin:0 0 8px;font-size:26px">One small step a week, in your inbox.</h2>'
+        '<p style="margin:0 0 16px">Get the free guide <em>Calm before you answer: 7 small steps for the hard moments at work</em>. One short email a week. Unsubscribe anytime.</p>'
+        '<a class="btn btn-k" href="https://criscalin.beehiiv.com/subscribe" rel="noopener">Get the free guide</a></aside>')
+
+
 def esc(s):
     return html.escape(s or "", quote=True)
 
@@ -130,7 +136,8 @@ def video_page(v, is_short, others):
             f'title="{esc(title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>',
             f'<div class="vp-text">{paragraphs(v.get("description"))}</div>',
             '<div class="vp-cta"><a class="btn btn-y" href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a>'
-            f'<a class="btn btn-ghost" href="{watch}">Watch on YouTube</a></div>']
+            f'<a class="btn btn-ghost" href="{watch}">Watch on YouTube</a></div>',
+            NEWS]
     if others:
         body += ["<h2>More from Cris</h2>", '<ul class="vp-list">', *map(card, others), "</ul>"]
     body.append(FOOT.format(year=date.today().year))
@@ -147,7 +154,7 @@ def index_page(shorts, longs):
                         ogtitle="All videos by Cris Calin", image=f"{SITE}/img/og-2026.jpg",
                         ld=json.dumps(ld), cf=CF, fw="100%", ar="16/9"),
             "<h1>All videos</h1>",
-            '<p class="vp-meta">Small steps you can use at work tomorrow. Better than yesterday.</p>']
+            '<p class="vp-meta">Small steps you can use at work tomorrow. Better than yesterday.</p>', NEWS]
     if longs:
         body += ["<h2>Full videos</h2>", '<ul class="vp-list">', *map(card, longs), "</ul>"]
     if shorts:
