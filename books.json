@@ -120,6 +120,11 @@
    "title": "Crucial Conversations",
    "author": "Patterson, Grenny, McMillan & Switzler",
    "asin": "0071771328"
+  },
+  "CHIMP": {
+   "title": "The Chimp Paradox",
+   "author": "Steve Peters",
+   "asin": "039916359X"
   }
  },
  "videos": {
@@ -190,7 +195,7 @@
    "CMAP"
   ],
   "HFOwQGXHL4E": [
-   "TFS"
+   "CHIMP"
   ],
   "PtCjaA4wqUM": [
    "MULT"
