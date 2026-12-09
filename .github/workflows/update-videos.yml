@@ -26,12 +26,12 @@ jobs:
         run: python scripts/build_pages.py
       - name: Commit if changed
         run: |
-          if [ -z "$(git status --porcelain -- videos.json videos sitemap.xml)" ]; then
+          if [ -z "$(git status --porcelain -- videos.json videos books sitemap.xml)" ]; then
             echo "No new videos."
             exit 0
           fi
           git config user.name "criscalin-video-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json videos sitemap.xml
+          git add videos.json videos books sitemap.xml
           git commit -m "Daily video sync from YouTube"
           git push
