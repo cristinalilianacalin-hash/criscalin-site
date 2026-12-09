@@ -60,7 +60,7 @@ HEAD = """<!DOCTYPE html>
 </head>
 <body>
 <main class="vp">
-<nav class="vp-nav" aria-label="Site"><a href="/">criscalin.com</a><a href="/videos/">All videos</a><a href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a></nav>
+<nav class="vp-nav" aria-label="Site"><a href="/">criscalin.com</a><a href="/videos/">All videos</a><a href="/books/">Books</a><a href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a></nav>
 """
 FOOT = """</main>
 <footer class="foot">
@@ -107,6 +107,59 @@ def paragraphs(text):
     return "\n".join(out) or f"<p>{esc(FALLBACK)}</p>"
 
 
+def load_books():
+    f = ROOT / "books.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"tag": "", "books": {}, "videos": {}}
+
+
+BOOKS = load_books()
+DISCLOSE = "As an Amazon Associate I earn from qualifying purchases."
+
+
+def amazon_url(key):
+    b = BOOKS["books"][key]
+    return f"https://www.amazon.com/dp/{b['asin']}?tag={BOOKS['tag']}"
+
+
+def book_row(key):
+    b = BOOKS["books"][key]
+    return (f'<li style="margin:0 0 14px"><strong>{esc(b["title"])}</strong> <span style="opacity:.7">by {esc(b["author"])}</span><br>'
+            f'<a class="btn btn-y" style="margin-top:8px;display:inline-block" href="{esc(amazon_url(key))}" '
+            f'rel="sponsored nofollow noopener" target="_blank">Get the book on Amazon</a></li>')
+
+
+def books_section(vid):
+    keys = [k for k in BOOKS["videos"].get(vid, []) if k in BOOKS["books"]]
+    if not keys:
+        return ""
+    head = "Book from this video" if len(keys) == 1 else "Books from this video"
+    return (f'<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111">'
+            f'<h2 style="margin:0 0 14px;font-size:26px">{head}</h2><ul style="list-style:none;padding:0;margin:0">'
+            + "".join(book_row(k) for k in keys)
+            + f'</ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">{DISCLOSE}</p></section>')
+
+
+def books_page():
+    url = f"{SITE}/books/"
+    desc = "Every book recommended in Cris Calin's videos, with a link to the video where it comes up."
+    byb = {}
+    for vid, keys in BOOKS["videos"].items():
+        for k in keys:
+            byb.setdefault(k, []).append(vid)
+    body = [HEAD.format(title="Books from the videos | Cris Calin", desc=esc(desc), url=url, ogtype="website",
+                        ogtitle="Books from the videos", image=f"{SITE}/img/og-2026.jpg",
+                        ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books from the videos", "url": url}),
+                        cf=CF, fw="100%", ar="16/9"),
+            "<h1>Books from the videos</h1>",
+            f'<p class="vp-meta">Every book I mention, one tap to Amazon. {DISCLOSE}</p>', '<ul style="list-style:none;padding:0">']
+    for k in BOOKS["books"]:
+        if k in byb:
+            body.append(book_row(k))
+    body.append("</ul>")
+    body.append(FOOT.format(year=date.today().year))
+    return "\n".join(body)
+
+
 def card(v):
     return (f'<li><a href="/videos/{v["id"]}/"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" '
             f'alt="" loading="lazy" width="480" height="360"><span>{esc(v["title"])}</span></a></li>')
@@ -135,6 +188,7 @@ def video_page(v, is_short, others):
             f'<div class="vp-frame"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" '
             f'title="{esc(title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>',
             f'<div class="vp-text">{paragraphs(v.get("description"))}</div>',
+            books_section(vid),
             '<div class="vp-cta"><a class="btn btn-y" href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a>'
             f'<a class="btn btn-ghost" href="{watch}">Watch on YouTube</a></div>',
             NEWS]
@@ -185,8 +239,9 @@ def main():
         others = ([o for o in longs if o["id"] != v["id"]][:2] + [o for o in shorts if o["id"] != v["id"]])[:6]
         write(ROOT / "videos" / v["id"] / "index.html", video_page(v, is_short, others))
     write(ROOT / "videos" / "index.html", index_page(shorts, longs))
+    write(ROOT / "books" / "index.html", books_page())
     newest = max((v.get("published", "") for v, _ in allv), default="") or None
-    entries = [(SITE + "/", newest), (SITE + "/videos/", newest)]
+    entries = [(SITE + "/", newest), (SITE + "/videos/", newest), (SITE + "/books/", newest)]
     entries += [(f"{SITE}/videos/{v['id']}/", v.get("published") or None) for v, _ in allv]
     write(ROOT / "sitemap.xml", sitemap(entries))
     print(f"built {len(allv)} video pages")

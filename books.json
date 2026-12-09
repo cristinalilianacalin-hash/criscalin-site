@@ -1,0 +1,218 @@
+{
+ "tag": "criscalin-20",
+ "books": {
+  "EI": {
+   "title": "Emotional Intelligence",
+   "author": "Daniel Goleman",
+   "asin": "055338371X"
+  },
+  "ESS": {
+   "title": "Essentialism",
+   "author": "Greg McKeown",
+   "asin": "0804137382"
+  },
+  "LIST": {
+   "title": "You're Not Listening",
+   "author": "Kate Murphy",
+   "asin": "1250779871"
+  },
+  "CHG": {
+   "title": "How to Change",
+   "author": "Katy Milkman",
+   "asin": "059308375X"
+  },
+  "NOCLUB": {
+   "title": "The No Club",
+   "author": "Babcock, Peyser, Vesterlund & Weingart",
+   "asin": "1982152346"
+  },
+  "GT": {
+   "title": "Give and Take",
+   "author": "Adam Grant",
+   "asin": "0143124986"
+  },
+  "CMAP": {
+   "title": "The Culture Map",
+   "author": "Erin Meyer",
+   "asin": "1610392507"
+  },
+  "FEAR": {
+   "title": "The Fearless Organization",
+   "author": "Amy Edmondson",
+   "asin": "1119477247"
+  },
+  "BURN": {
+   "title": "Burnout",
+   "author": "Emily & Amelia Nagoski",
+   "asin": "1984817809"
+  },
+  "DC": {
+   "title": "Difficult Conversations",
+   "author": "Stone, Patton & Heen",
+   "asin": "0143118447"
+  },
+  "DW": {
+   "title": "Deep Work",
+   "author": "Cal Newport",
+   "asin": "1455586692"
+  },
+  "RC": {
+   "title": "Radical Candor",
+   "author": "Kim Scott",
+   "asin": "1250103509"
+  },
+  "NSD": {
+   "title": "Never Split the Difference",
+   "author": "Chris Voss",
+   "asin": "0062407805"
+  },
+  "GAS": {
+   "title": "The Gaslight Effect",
+   "author": "Robin Stern",
+   "asin": "0767924452"
+  },
+  "TFF": {
+   "title": "Thanks for the Feedback",
+   "author": "Stone & Heen",
+   "asin": "0670014664"
+  },
+  "EA": {
+   "title": "Emotional Agility",
+   "author": "Susan David",
+   "asin": "1592409490"
+  },
+  "WHO": {
+   "title": "Who: The A Method for Hiring",
+   "author": "Geoff Smart & Randy Street",
+   "asin": "0345504194"
+  },
+  "CHAT": {
+   "title": "Chatter",
+   "author": "Ethan Kross",
+   "asin": "0525575243"
+  },
+  "AH": {
+   "title": "Atomic Habits",
+   "author": "James Clear",
+   "asin": "0735211299"
+  },
+  "INS": {
+   "title": "Insight",
+   "author": "Tasha Eurich",
+   "asin": "0525573941"
+  },
+  "POW": {
+   "title": "Power",
+   "author": "Jeffrey Pfeffer",
+   "asin": "0061789089"
+  },
+  "TFS": {
+   "title": "Thinking, Fast and Slow",
+   "author": "Daniel Kahneman",
+   "asin": "0374533555"
+  },
+  "MULT": {
+   "title": "Multipliers",
+   "author": "Liz Wiseman",
+   "asin": "0062663070"
+  },
+  "CC": {
+   "title": "Crucial Conversations",
+   "author": "Patterson, Grenny, McMillan & Switzler",
+   "asin": "0071771328"
+  }
+ },
+ "videos": {
+  "fnxkY-zW4SE": [
+   "EI"
+  ],
+  "A5elD4jlXys": [
+   "ESS"
+  ],
+  "HLbqJ7J2Omo": [
+   "LIST"
+  ],
+  "iN_0dnju3XY": [
+   "CHG"
+  ],
+  "coChzv5P_QA": [
+   "NOCLUB"
+  ],
+  "31o1_UAEpS0": [
+   "GT"
+  ],
+  "ubFxo4tYWqo": [
+   "CMAP"
+  ],
+  "IT9RcYML1PM": [
+   "FEAR"
+  ],
+  "7hxwKiQWz_w": [
+   "BURN"
+  ],
+  "lvWTzznqK3E": [
+   "DC"
+  ],
+  "xgm-FS5eFAQ": [
+   "DW"
+  ],
+  "o6k3_qdmb-s": [
+   "RC"
+  ],
+  "dKzjJicNky4": [
+   "NSD"
+  ],
+  "ncxosgvmbRU": [
+   "GAS"
+  ],
+  "JuSlXskV8I4": [
+   "TFF"
+  ],
+  "0QhyKk_CJCM": [
+   "EA"
+  ],
+  "1nL8qBBYz5o": [
+   "WHO"
+  ],
+  "nvuOUR2dVsc": [
+   "CHAT"
+  ],
+  "ekINMQW9bBo": [
+   "AH"
+  ],
+  "28CbKL2Wze0": [
+   "INS"
+  ],
+  "x6a2Gt5MdP4": [
+   "POW"
+  ],
+  "WK46BZ5yXKE": [
+   "CMAP"
+  ],
+  "HFOwQGXHL4E": [
+   "TFS"
+  ],
+  "PtCjaA4wqUM": [
+   "MULT"
+  ],
+  "u-H-JdaK4rw": [
+   "DW"
+  ],
+  "0hMuMNXAt14": [
+   "GAS",
+   "CC",
+   "RC",
+   "DW",
+   "DC"
+  ],
+  "rV7aQD1UTNQ": [
+   "DC",
+   "RC",
+   "CMAP",
+   "NSD"
+  ],
+  "PzPtg_cgg3Q": [
+   "LIST"
+  ]
+ }
+}
