@@ -36,7 +36,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Great+Vibes&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
 .vp{{max-width:880px;margin:0 auto;padding:40px var(--pad,22px) 70px}}
@@ -53,17 +53,17 @@ HEAD = """<!DOCTYPE html>
 .vp-list a{{color:inherit;text-decoration:none;display:block}}
 .vp-list img{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}}
 .vp-list span{{display:block;margin-top:8px;font-weight:600;line-height:1.25}}
-.bk{{list-style:none;padding:0;margin:0}}
-.bk li{{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}}
-.bk .t{{min-width:0}}.bk strong{{display:block;font-weight:700;font-size:18px;line-height:1.25}}
-.bk .a{{display:block;opacity:.65;font-size:15px;margin-top:2px}}
-.bk-cta{{flex:none;text-decoration:none;font-family:"Caveat","Segoe Script",cursive;font-weight:600;font-size:22px;line-height:1.1;color:var(--y);border:1.5px solid rgba(255,204,26,.45);border-radius:999px;padding:9px 18px;text-align:center;max-width:15.5em;transition:background-color .15s,border-color .15s,color .15s}}
+.bk{{list-style:none;padding:0;margin:0;max-width:680px}}
+.bk li{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}}
+.bk .t{{min-width:0}}.bk strong{{display:block;font-weight:700;font-size:17px;line-height:1.25}}
+.bk .a{{display:block;opacity:.65;font-size:14px;margin-top:1px}}
+.bk-cta{{flex:none;width:330px;text-decoration:none;font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;font-size:27px;line-height:1;color:var(--y);border:1.5px solid rgba(255,204,26,.6);border-radius:999px;padding:7px 18px 6px;text-align:center;transition:background-color .15s,border-color .15s,color .15s}}
 .bk-cta:hover,.bk-cta:focus-visible{{background:var(--y);color:var(--k);border-color:var(--y)}}
-.bk-cta small{{display:block;font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:3px}}
+.bk-cta small{{display:block;font-family:var(--display);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-top:2px}}
 .vp-books .bk li{{border-color:#e4dcc0}}
 .vp-books .bk-cta{{color:#111;border-color:#111}}
 .vp-books .bk-cta:hover,.vp-books .bk-cta:focus-visible{{background:#111;color:#ffcc1a}}
-@media(max-width:560px){{.bk li{{flex-direction:column;align-items:flex-start;gap:10px}}.bk-cta{{width:100%;max-width:none}}}}
+@media(max-width:620px){{.bk li{{flex-direction:column;align-items:flex-start;gap:8px}}.bk-cta{{width:100%}}}}
 .vp h2{{font-size:28px;margin:44px 0 16px}}
 </style>
 <script type="application/ld+json">{ld}</script>
@@ -137,7 +137,7 @@ def book_row(key):
     note = b.get("note") or "Get the book"
     return (f'<li><div class="t"><strong>{esc(b["title"])}</strong><span class="a">by {esc(b["author"])}</span></div>'
             f'<a class="bk-cta" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank" '
-            f'aria-label="{esc(b["title"])} on Amazon: {esc(note)}">{esc(note)}<small>on Amazon</small></a></li>')
+            f'aria-label="{esc(b["title"])} on Amazon: {esc(note)}">{esc(note)}<small>Buy on Amazon</small></a></li>')
 
 
 def books_section(vid):
