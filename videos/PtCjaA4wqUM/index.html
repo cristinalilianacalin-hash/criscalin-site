@@ -33,21 +33,29 @@
 .vp-list a{color:inherit;text-decoration:none;display:block}
 .vp-list img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .vp-list span{display:block;margin-top:8px;font-weight:600;line-height:1.25}
-.vp-wide{max-width:1080px}
-.bk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:18px}
-.bk li{display:flex;flex-direction:column;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--k2)}
-.bk .t{min-width:0}.bk strong{display:block;font-weight:700;font-size:23px;line-height:1.2}
-.bk .a{display:block;opacity:.65;font-size:16px;margin-top:2px}
-.bk .act{display:flex;gap:10px;margin-top:auto}
-.bk-cta{flex:1 1 0;text-decoration:none;font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;font-size:23px;line-height:1;white-space:nowrap;color:var(--y);border:1.5px solid rgba(255,204,26,.6);border-radius:999px;padding:7px 12px 6px;text-align:center;transition:background-color .15s,border-color .15s,color .15s}
-.bk-cta:hover,.bk-cta:focus-visible{background:var(--y);color:var(--k);border-color:var(--y)}
-.bk-cta small{display:block;font-family:var(--display);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-top:2px}
-.bk-cta.vid{flex:0 0 28%;color:var(--paper);border-color:rgba(244,241,234,.4)}
-.bk-cta.vid:hover,.bk-cta.vid:focus-visible{background:var(--paper);color:var(--k);border-color:var(--paper)}
-.vp-books .bk li{background:#fffdf3;border-color:#e4dcc0}
-.vp-books .bk-cta{color:#111;border-color:#111}
-.vp-books .bk-cta:hover,.vp-books .bk-cta:focus-visible{background:#111;color:#ffcc1a}
-@media(max-width:520px){.bk{grid-template-columns:1fr}.bk .act{flex-direction:column}.bk-cta.vid{flex:1 1 auto}}
+.vp-wide{max-width:1120px}
+.bk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.bk li{--bg:#ffcc1a;--ink:#0e0e0e;--acc:#0e0e0e;--c:rgba(14,14,14,.09);--btn:#0e0e0e;--btnt:#ffcc1a;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:300px;padding:26px 26px 22px;border-radius:30px 30px 30px 110px;background:var(--bg);color:var(--ink);transition:transform .25s ease,box-shadow .25s ease}
+.bk li::before{content:"";position:absolute;z-index:-1;width:230px;height:230px;border-radius:50%;background:var(--c);top:-70px;right:-60px;transition:transform .45s ease}
+.bk li::after{content:"";position:absolute;z-index:-1;width:110px;height:110px;border-radius:50%;border:14px solid var(--c);bottom:70px;right:34px;transition:transform .45s ease}
+.bk li:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.bk li:hover::before{transform:scale(1.18)}.bk li:hover::after{transform:scale(1.35) translate(-8px,-8px)}
+.bk li:nth-child(5n+2){--bg:#f4f1ea;--c:rgba(255,204,26,.6);border-radius:30px 110px 30px 30px}
+.bk li:nth-child(5n+3){--bg:#9fd3b4;--ink:#071f26;--c:rgba(7,31,38,.1);--btn:#071f26;--btnt:#9fd3b4;border-radius:110px 30px 30px 30px}
+.bk li:nth-child(5n+4){--bg:#181816;--ink:#f4f1ea;--acc:#ffcc1a;--c:rgba(255,204,26,.13);--btn:#ffcc1a;--btnt:#0e0e0e;border-radius:30px 30px 110px 30px;outline:1px solid #2c2b28;outline-offset:-1px}
+.bk li:nth-child(5n+5){--bg:#0b3a44;--ink:#f4f1ea;--acc:#9fd3b4;--c:rgba(159,211,180,.15);--btn:#9fd3b4;--btnt:#071f26}
+.bk .note{font-family:"Great Vibes","Segoe Script",cursive;font-size:38px;line-height:1.02;color:var(--acc);max-width:11em}
+.bk .t strong{display:block;font-weight:800;font-size:21px;line-height:1.15}
+.bk .a{display:block;opacity:.7;font-size:14.5px;margin-top:3px}
+.bk .act{display:flex;align-items:center;gap:10px}
+.bk-cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.01em;padding:13px 20px;white-space:nowrap;border-radius:999px;background:var(--btn);color:var(--btnt);transition:transform .15s ease,box-shadow .15s ease}
+.bk-cta:hover,.bk-cta:focus-visible{transform:scale(1.06);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.bk-cta.vid{width:48px;height:48px;padding:0;background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:15px;position:relative}
+.bk-cta.vid span{display:none;position:absolute;left:58px;white-space:nowrap;font-weight:600;font-size:14px;opacity:0;transform:translateX(-6px);transition:all .2s ease;pointer-events:none}
+.bk-cta.vid:hover,.bk-cta.vid:focus-visible{background:var(--ink);color:var(--bg);transform:scale(1.12)}
+.bk-cta.vid:hover span,.bk-cta.vid:focus-visible span{opacity:1;transform:none;color:var(--ink)}
+.bk .vidlbl{font-size:14px;font-weight:600;opacity:.85;white-space:nowrap}
+@media(max-width:520px){.bk{grid-template-columns:1fr}.bk-cta.vid span{display:none}}
 .vp h2{font-size:28px;margin:44px 0 16px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Your micromanager isn't controlling. They're scared.", "description": "A short, practical idea about people at work by Cris Calin: 20 years of leading teams and delivery across Europe, the US and Asia. Better than yesterday.", "thumbnailUrl": ["https://i.ytimg.com/vi/PtCjaA4wqUM/hqdefault.jpg"], "embedUrl": "https://www.youtube-nocookie.com/embed/PtCjaA4wqUM", "contentUrl": "https://www.youtube.com/shorts/PtCjaA4wqUM", "url": "https://criscalin.com/videos/PtCjaA4wqUM/", "inLanguage": "en", "author": {"@type": "Person", "name": "Cris Calin", "url": "https://criscalin.com/"}, "uploadDate": "2026-11-19T00:00:00Z"}</script>
@@ -62,7 +70,7 @@
 <p class="vp-meta">Short by Cris Calin &middot; <time datetime="2026-11-19">2026-11-19</time></p>
 <div class="vp-frame"><iframe src="https://www.youtube-nocookie.com/embed/PtCjaA4wqUM?rel=0&amp;playsinline=1" title="Your micromanager isn&#x27;t controlling. They&#x27;re scared." loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <div class="vp-text"><p>A short, practical idea about people at work by Cris Calin: 20 years of leading teams and delivery across Europe, the US and Asia. Better than yesterday.</p></div>
-<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111"><h2 style="margin:0 0 14px;font-size:26px">Book from this video</h2><ul class="bk"><li><div class="t"><strong>Multipliers</strong><span class="a">by Liz Wiseman</span></div><div class="act"><a class="bk-cta" href="https://www.amazon.com/dp/0062663070?tag=criscalin-20" rel="sponsored nofollow noopener" target="_blank" aria-label="Multipliers on Amazon: Bring out their best thinking.">Bring out their best thinking.<small>Buy on Amazon</small></a></div></li></ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">As an Amazon Associate I earn from qualifying purchases.</p></section>
+<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111"><h2 style="margin:0 0 14px;font-size:26px">Book from this video</h2><ul class="bk"><li><p class="note">Bring out their best thinking.</p><div><div class="t"><strong>Multipliers</strong><span class="a">by Liz Wiseman</span></div><div class="act" style="margin-top:16px"><a class="bk-cta" href="https://www.amazon.com/dp/0062663070?tag=criscalin-20" rel="sponsored nofollow noopener" target="_blank" aria-label="Multipliers on Amazon">Buy on Amazon &rarr;</a></div></div></li></ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">As an Amazon Associate I earn from qualifying purchases.</p></section>
 <div class="vp-cta"><a class="btn btn-y" href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a><a class="btn btn-ghost" href="https://www.youtube.com/shorts/PtCjaA4wqUM">Watch on YouTube</a></div>
 <aside class="vp-news" style="margin:40px 0;padding:24px 26px;border-radius:14px;background:#f5c400;color:#111"><h2 style="margin:0 0 8px;font-size:26px">One small step a week, in your inbox.</h2><p style="margin:0 0 16px">Get the free guide <em>Calm before you answer: 7 small steps for the hard moments at work</em>. One short email a week. Unsubscribe anytime.</p><a class="btn btn-k" href="https://criscalin.beehiiv.com/subscribe" rel="noopener">Get the free guide</a></aside>
 <h2>More from Cris</h2>
