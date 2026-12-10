@@ -54,6 +54,19 @@ HEAD = """<!DOCTYPE html>
 .vp-list img{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}}
 .vp-list span{{display:block;margin-top:8px;font-weight:600;line-height:1.25}}
 .vp-wide{{max-width:1120px}}
+.vp-split{{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:44px;align-items:start}}
+.vp-split>div:first-child{{position:sticky;top:84px}}.vp-split .vp-frame{{margin:0}}.vp-side>*:first-child{{margin-top:0}}
+@media(max-width:860px){{.vp-split>div:first-child{{position:static}}.vp-split{{grid-template-columns:1fr;gap:24px}}.vp-split .vp-frame{{max-width:420px;margin:0 auto}}}}
+.idea{{margin:6px 0 26px;padding:6px 0 6px 22px;border-left:1px solid #c9a24a;position:relative}}
+.idea::before{{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;background:#c9a24a;transform:rotate(45deg)}}
+.idl{{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a;margin-bottom:8px}}
+.idea p{{margin:0;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:clamp(21px,2.6vw,27px);line-height:1.32;color:#f6e3a1}}
+.gbtn{{display:inline-flex;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding:11px 22px;border-radius:999px;color:#f6e3a1;border:1px solid #c9a24a;transition:background-color .2s,color .2s,box-shadow .2s}}
+.gbtn:hover,.gbtn:focus-visible{{background:linear-gradient(115deg,#c9a24a,#f6e3a1);color:#121211;box-shadow:0 0 22px rgba(201,162,74,.35)}}
+.news-card{{margin:34px 0;padding:26px 28px;border-radius:18px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(160deg,#f6e3a1,#c9a24a 45%,rgba(201,162,74,.15)) border-box}}
+.news-card h2{{margin:0 0 8px;font-size:24px}}.news-card p{{margin:0 0 16px;opacity:.85}}
+.vp-books .bk{{grid-template-columns:1fr}}.vp-books .bk li:nth-child(n){{margin-top:0}}
+.vp-cta{{margin:22px 0}}
 .bk{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 28px;align-items:start}}
 .bk li{{--g1:#f6e3a1;--g2:#c9a24a;--g3:#8a6a25;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:300px;padding:62px 30px 40px;border-radius:190px 190px 22px 22px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(180deg,var(--g1),var(--g2) 45%,rgba(201,162,74,.12)) border-box;color:var(--paper);transition:transform .3s ease,box-shadow .3s ease}}
 @keyframes bkglow{{0%,100%{{box-shadow:0 0 0 rgba(201,162,74,0)}}50%{{box-shadow:0 0 34px rgba(201,162,74,.16)}}}}
@@ -86,8 +99,20 @@ HEAD = """<!DOCTYPE html>
 {cf}
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Cris Calin, home">Cris Calin<span aria-hidden="true">.</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/#why">Why</a></li>
+      <li><a href="/videos/">Videos</a></li>
+      <li><a href="/books/">Books</a></li>
+      <li><a href="/#meantering">Mean-tering™</a></li>
+      <li><a href="/#novels">Novels</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 <main class="vp">
-<nav class="vp-nav" aria-label="Site"><a href="/">criscalin.com</a><a href="/videos/">All videos</a><a href="/books/">Books</a><a href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a></nav>
 """
 FOOT = """</main>
 <footer class="foot">
@@ -99,10 +124,9 @@ FOOT = """</main>
 """
 
 
-NEWS = ('<aside class="vp-news" style="margin:40px 0;padding:24px 26px;border-radius:14px;background:#f5c400;color:#111">'
-        '<h2 style="margin:0 0 8px;font-size:26px">One small step a week, in your inbox.</h2>'
-        '<p style="margin:0 0 16px">Get the free guide <em>Calm before you answer: 7 small steps for the hard moments at work</em>. One short email a week. Unsubscribe anytime.</p>'
-        '<a class="btn btn-k" href="https://criscalin.beehiiv.com/subscribe" rel="noopener">Get the free guide</a></aside>')
+NEWS = ('<aside class="news-card"><h2>One small step a week, in your inbox.</h2>'
+        '<p>Get the free guide <em>Calm before you answer: 7 small steps for the hard moments at work</em>. One short email a week. Unsubscribe anytime.</p>'
+        '<a class="gbtn" href="https://criscalin.beehiiv.com/subscribe" rel="noopener">Get the free guide</a></aside>')
 
 
 def esc(s):
@@ -113,6 +137,19 @@ def short_desc(text, n=155):
     t = re.sub(r"\s+", " ", URL_RE.sub("", text or "")).strip()
     t = re.sub(r"#\w+", "", t).strip() or FALLBACK
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+IDEAS = json.loads((ROOT / "ideas.json").read_text(encoding="utf-8")) if (ROOT / "ideas.json").exists() else {}
+
+
+def main_idea(v):
+    if v["id"] in IDEAS:
+        return IDEAS[v["id"]]
+    first = re.split(r"\n\s*\n", (v.get("description") or "").strip())[0]
+    first = re.sub(r"\s+", " ", URL_RE.sub("", first)).strip()
+    m = re.match(r"(.+?[.!?])(\s|$)", first)
+    sent = (m.group(1) if m else first).strip()
+    return sent if sent and not sent.endswith(":") else ""
 
 
 def paragraphs(text):
@@ -170,10 +207,10 @@ def books_section(vid):
     if not keys:
         return ""
     head = "Book from this video" if len(keys) == 1 else "Books from this video"
-    return SVGDEF + (f'<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111">'
-            f'<h2 style="margin:0 0 14px;font-size:26px">{head}</h2><ul class="bk">'
+    return SVGDEF + (f'<section class="vp-books" style="margin:30px 0">'
+            f'<span class="idl">{head}</span><ul class="bk">'
             + "".join(book_row(k) for k in keys)
-            + f'</ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">{DISCLOSE}</p></section>')
+            + f'</ul><p style="margin:12px 0 0;font-size:13px;opacity:.65">{DISCLOSE}</p></section>')
 
 
 
@@ -369,7 +406,7 @@ def card(v):
 def video_page(v, is_short, others):
     vid, title = v["id"], v["title"] or "Video by Cris Calin"
     url = f"{SITE}/videos/{vid}/"
-    desc = short_desc(v.get("description"))
+    desc = short_desc(v.get("description")) if (v.get("description") or "").strip() else (main_idea(v) or FALLBACK)
     thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
     watch = f"https://www.youtube.com/shorts/{vid}" if is_short else f"https://www.youtube.com/watch?v={vid}"
     ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": title,
@@ -382,17 +419,21 @@ def video_page(v, is_short, others):
     head = HEAD.format(title=esc(f"{title} | Cris Calin"), desc=esc(desc), url=url, ogtype="video.other",
                        ogtitle=esc(title), image=thumb, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                        cf=CF, fw="420px" if is_short else "100%", ar="9/16" if is_short else "16/9")
-    body = [head,
-            f"<h1>{esc(title)}</h1>",
-            f'<p class="vp-meta">{"Short" if is_short else "Full video"} by Cris Calin'
-            + (f' &middot; <time datetime="{v["published"]}">{v["published"]}</time>' if v.get("published") else "") + "</p>",
-            f'<div class="vp-frame"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" '
-            f'title="{esc(title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>',
-            f'<div class="vp-text">{paragraphs(v.get("description"))}</div>',
-            books_section(vid),
-            '<div class="vp-cta"><a class="btn btn-y" href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a>'
-            f'<a class="btn btn-ghost" href="{watch}">Watch on YouTube</a></div>',
-            NEWS]
+    idea = main_idea(v)
+    has_desc = bool((v.get("description") or "").strip())
+    frame = (f'<div class="vp-frame"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" '
+             f'title="{esc(title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>')
+    idea_html = (f'<div class="idea"><span class="idl">The idea</span><p>{esc(idea)}</p></div>' if idea else "")
+    text_html = (f'<div class="vp-text">{paragraphs(v.get("description"))}</div>' if has_desc else "")
+    cta = ('<div class="vp-cta"><a class="gbtn" href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a></div>')
+    side = idea_html + books_section(vid) + text_html + cta + NEWS
+    head_html = (f"<h1>{esc(title)}</h1>",
+                 f'<p class="vp-meta">{"Short" if is_short else "Full video"} by Cris Calin'
+                 + (f' &middot; <time datetime="{v["published"]}">{v["published"]}</time>' if v.get("published") else "") + "</p>")
+    if is_short:
+        body = [head, *head_html, f'<div class="vp-split"><div>{frame}</div><div class="vp-side">{side}</div></div>']
+    else:
+        body = [head, *head_html, frame, side]
     if others:
         body += ["<h2>More from Cris</h2>", '<ul class="vp-list">', *map(card, others), "</ul>"]
     body.append(FOOT.format(year=date.today().year))
