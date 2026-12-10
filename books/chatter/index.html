@@ -34,6 +34,19 @@
 .vp-list img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .vp-list span{display:block;margin-top:8px;font-weight:600;line-height:1.25}
 .vp-wide{max-width:1120px}
+.vp-split{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:44px;align-items:start}
+.vp-split>div:first-child{position:sticky;top:84px}.vp-split .vp-frame{margin:0}.vp-side>*:first-child{margin-top:0}
+@media(max-width:860px){.vp-split>div:first-child{position:static}.vp-split{grid-template-columns:1fr;gap:24px}.vp-split .vp-frame{max-width:420px;margin:0 auto}}
+.idea{margin:6px 0 26px;padding:6px 0 6px 22px;border-left:1px solid #c9a24a;position:relative}
+.idea::before{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;background:#c9a24a;transform:rotate(45deg)}
+.idl{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a;margin-bottom:8px}
+.idea p{margin:0;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:clamp(21px,2.6vw,27px);line-height:1.32;color:#f6e3a1}
+.gbtn{display:inline-flex;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding:11px 22px;border-radius:999px;color:#f6e3a1;border:1px solid #c9a24a;transition:background-color .2s,color .2s,box-shadow .2s}
+.gbtn:hover,.gbtn:focus-visible{background:linear-gradient(115deg,#c9a24a,#f6e3a1);color:#121211;box-shadow:0 0 22px rgba(201,162,74,.35)}
+.news-card{margin:34px 0;padding:26px 28px;border-radius:18px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(160deg,#f6e3a1,#c9a24a 45%,rgba(201,162,74,.15)) border-box}
+.news-card h2{margin:0 0 8px;font-size:24px}.news-card p{margin:0 0 16px;opacity:.85}
+.vp-books .bk{grid-template-columns:1fr}.vp-books .bk li:nth-child(n){margin-top:0}
+.vp-cta{margin:22px 0}
 .bk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 28px;align-items:start}
 .bk li{--g1:#f6e3a1;--g2:#c9a24a;--g3:#8a6a25;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:300px;padding:62px 30px 40px;border-radius:190px 190px 22px 22px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(180deg,var(--g1),var(--g2) 45%,rgba(201,162,74,.12)) border-box;color:var(--paper);transition:transform .3s ease,box-shadow .3s ease}
 @keyframes bkglow{0%,100%{box-shadow:0 0 0 rgba(201,162,74,0)}50%{box-shadow:0 0 34px rgba(201,162,74,.16)}}
@@ -67,8 +80,20 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c01041851cc2448a9f8bbe94a2256791"}'></script>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Cris Calin, home">Cris Calin<span aria-hidden="true">.</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/#why">Why</a></li>
+      <li><a href="/videos/">Videos</a></li>
+      <li><a href="/books/">Books</a></li>
+      <li><a href="/#meantering">Mean-tering™</a></li>
+      <li><a href="/#novels">Novels</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 <main class="vp vp-narrow">
-<nav class="vp-nav" aria-label="Site"><a href="/">criscalin.com</a><a href="/videos/">All videos</a><a href="/books/">Books</a><a href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a></nav>
 
 <style>
 .vp-wide{max-width:1180px}
