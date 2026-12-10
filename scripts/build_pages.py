@@ -153,17 +153,17 @@ def books_section(vid):
 
 def books_page():
     url = f"{SITE}/books/"
-    desc = "Books that help you grow, all recommended in Cris Calin's videos, each with a note on the habit it helps you build."
+    desc = "Books for growing a little every day, all recommended in Cris Calin's videos, each with a note on the habit it helps you build."
     byb = {}
     for vid, keys in BOOKS["videos"].items():
         for k in keys:
             byb.setdefault(k, []).append(vid)
-    body = [HEAD.format(title="Books that help you grow | Cris Calin", desc=esc(desc), url=url, ogtype="website",
-                        ogtitle="Books that help you grow", image=f"{SITE}/img/og-2026.jpg",
-                        ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books that help you grow", "url": url}),
+    body = [HEAD.format(title="Better than yesterday, one page at a time | Cris Calin", desc=esc(desc), url=url, ogtype="website",
+                        ogtitle="Better than yesterday, one page at a time", image=f"{SITE}/img/og-2026.jpg",
+                        ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Better than yesterday, one page at a time", "url": url}),
                         cf=CF, fw="100%", ar="16/9"),
-            "<h1>Books that help you grow</h1>",
-            f'<p class="vp-meta">Every one of these came up in my <a href="/videos/">videos</a>, with a note on what it helps you change. {DISCLOSE}</p>', '<ul class="bk">']
+            "<h1>Better than yesterday, one page at a time.</h1>",
+            f'<p class="vp-meta">The books behind my <a href="/videos/">videos</a>, each with the habit it helps you build. {DISCLOSE}</p>', '<ul class="bk">']
     for k in BOOKS["books"]:
         if k in byb:
             body.append(book_row(k))
