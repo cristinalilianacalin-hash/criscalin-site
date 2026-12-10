@@ -107,7 +107,6 @@ HEAD = """<!DOCTYPE html>
       <li><a href="/videos/">Videos</a></li>
       <li><a href="/books/">Books</a></li>
       <li><a href="/#meantering">Mean-tering™</a></li>
-      <li><a href="/#novels">Novels</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul>
   </nav>
