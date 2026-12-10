@@ -379,3 +379,15 @@ section[id],.longs-h{scroll-margin-top:76px}
 .cn-ct .mail a{border-bottom-width:1px}
 .cn-ct .contact-photo img{border-width:3px}
 .cn-ct .mail a{font-size:clamp(17px,1.7vw,21px);font-weight:700;word-break:normal}
+
+/* three doors on the criscalin.com dark ground */
+.doors{background:#0e0e0e;color:#f1ede4;border-top:1px solid rgba(201,162,74,.35)}
+.doors-h{color:#f6f1e6}
+.doors-sub{opacity:.8;color:#dcd8cf}
+.door-frame{box-shadow:inset 0 0 0 6px #3a352d,0 22px 30px -18px rgba(0,0,0,.9)}
+.door-label strong{color:#f6f1e6}
+.door-name{color:#c9a24a;opacity:1}
+.door-desc{color:#dcd8cf;opacity:.9}
+.door-state{border-color:rgba(201,162,74,.55);color:#f1ede4}
+.is-here .door-state{background:#ffcc1a;color:#111;border-color:#ffcc1a}
+.door:not(.is-here) a:hover .door-state{background:rgba(201,162,74,.18)}

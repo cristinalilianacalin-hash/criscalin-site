@@ -62,6 +62,7 @@
 
   function valid(v) { return v && typeof v.id === "string" && /^[\w-]{6,20}$/.test(v.id); }
 
+  var LONG_COVERS = ["u-H-JdaK4rw", "0hMuMNXAt14", "rV7aQD1UTNQ"];
   function render(videos, target, wide) {
     videos = (videos || []).filter(valid).slice(0, MAX);
     if (!videos.length && !wide) videos = FALLBACK;
@@ -77,8 +78,16 @@
       var thumb = document.createElement("span");
       thumb.className = "short-thumb";
       var img = document.createElement("img");
-      img.src = "https://i.ytimg.com/vi/" + v.id + "/" + (wide ? "maxresdefault" : "oar2") + ".jpg";
-      img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; };
+      var own = wide && LONG_COVERS.indexOf(v.id) > -1;
+      if (own) {
+        img.src = "/img/longs/" + v.id + "-1280.webp";
+        img.srcset = "/img/longs/" + v.id + "-1280.webp 1280w, /img/longs/" + v.id + "-full.webp 1920w";
+        img.sizes = "(max-width: 900px) 100vw, 33vw";
+        img.onerror = function () { img.onerror = null; img.removeAttribute("srcset"); img.src = "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg"; };
+      } else {
+        img.src = "https://i.ytimg.com/vi/" + v.id + "/" + (wide ? "maxresdefault" : "oar2") + ".jpg";
+        img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; };
+      }
       img.alt = "";
       img.loading = "lazy";
       img.width = wide ? 1280 : 720; img.height = wide ? 720 : 1280;
