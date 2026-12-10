@@ -375,3 +375,7 @@ section[id],.longs-h{scroll-margin-top:76px}
 .cn-ct .mail{margin-bottom:12px}
 @media(max-width:860px){.connect-in{grid-template-columns:1fr}.connect-in:before{display:none}.cn-nl,.cn-ct{grid-column:1;grid-row:auto}.cn-nl{padding-bottom:28px;border-bottom:1px solid rgba(201,162,74,.35)}}
 @media(max-width:480px){.cn-ct{grid-template-columns:1fr}}
+.cn-ct .mail{font-size:clamp(17px,1.8vw,22px);margin:0 0 12px;line-height:1.3;word-break:normal}
+.cn-ct .mail a{border-bottom-width:1px}
+.cn-ct .contact-photo img{border-width:3px}
+.cn-ct .mail a{font-size:clamp(17px,1.7vw,21px);font-weight:700;word-break:normal}
