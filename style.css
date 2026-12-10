@@ -60,7 +60,8 @@ p{margin:0 0 1em}
 /* the memorable element: a 9:16 "video frame" with the R1 signature writing itself in */
 .frame{position:relative;margin:0;aspect-ratio:9/14;overflow:hidden;border-radius:22px;background:var(--y);box-shadow:0 0 0 10px var(--y), 18px 18px 0 10px var(--y-deep)}
 .frame>img:first-child{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.frame-tag{position:absolute;top:16px;left:16px;background:var(--k);color:var(--y);font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px}
+.frame-tag{position:absolute;top:16px;left:16px;background:var(--k);color:var(--y);font:700 13px/1.2 var(--display);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,204,26,.5);cursor:pointer;transition:background-color .2s,color .2s}
+.frame-tag:hover,.frame-tag:focus-visible{background:var(--y);color:var(--k)}
 .frame .sig{position:absolute;right:6%;bottom:9%;width:58%;opacity:.9;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55));clip-path:inset(0 100% 0 0);animation:write 2.2s .5s cubic-bezier(.5,.1,.3,1) forwards}
 @keyframes write{to{clip-path:inset(0 0 0 0)}}
 
@@ -328,3 +329,13 @@ html,body{overflow-x:clip}
 .door-here{display:none}
 .door a{gap:12px}
 .doors-row{margin-top:clamp(24px,3.5vw,40px)}
+
+/* long videos on the home page */
+.longs-h{scroll-margin-top:84px;margin:56px 0 6px;font-size:clamp(26px,3.4vw,38px);font-weight:800;font-variation-settings:"wdth" 75;letter-spacing:-.02em}
+.longs-sub{margin:0 0 22px;color:var(--muted)}
+.longs{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.longs .short-play img{aspect-ratio:16/9}
+.longs .short-title{font-size:15.5px}
+.vpop.wide .vpop-in{width:min(980px,92vw,calc((88vh - 60px)*16/9))}
+.vpop.wide .short-frame{aspect-ratio:16/9}
+@media(max-width:700px){.longs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.longs li{scroll-snap-align:start}}
