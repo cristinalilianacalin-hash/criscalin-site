@@ -105,7 +105,7 @@ HEAD = """<!DOCTYPE html>
     <ul>
       <li><a href="/#why">Why</a></li>
       <li><a href="/videos/">Videos</a></li>
-      <li><a href="/books/">Books</a></li>
+      <li><a href="/books/">Books to grow</a></li>
       <li><a href="/#meantering">Mean-tering™</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul>
