@@ -403,6 +403,11 @@ def yt_thumb(vid, short):
 
 
 def thumb_img(vid, short, w, h):
+    if not short and (ROOT / "img" / "longs" / f"{vid}-full.webp").exists():
+        fb = f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"
+        return (f'<img src="/img/longs/{vid}-1280.webp" srcset="/img/longs/{vid}-1280.webp 1280w, /img/longs/{vid}-full.webp 1920w" '
+                f'sizes="(max-width:900px) 100vw, 50vw" alt="" loading="lazy" width="1280" height="720" '
+                f'onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'{fb}\'">')
     fb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
     return (f'<img src="{yt_thumb(vid, short)}" alt="" loading="lazy" width="{w}" height="{h}" '
             f'onerror="this.onerror=null;this.src=\'{fb}\'">')
