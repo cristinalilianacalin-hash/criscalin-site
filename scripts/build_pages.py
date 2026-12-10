@@ -36,7 +36,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Great+Vibes&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
 .vp{{max-width:880px;margin:0 auto;padding:40px var(--pad,22px) 70px}}
@@ -53,6 +53,33 @@ HEAD = """<!DOCTYPE html>
 .vp-list a{{color:inherit;text-decoration:none;display:block}}
 .vp-list img{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}}
 .vp-list span{{display:block;margin-top:8px;font-weight:600;line-height:1.25}}
+.vp-wide{{max-width:1120px}}
+.bk{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 28px;align-items:start}}
+.bk li{{--g1:#f6e3a1;--g2:#c9a24a;--g3:#8a6a25;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:300px;padding:62px 30px 40px;border-radius:190px 190px 22px 22px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(180deg,var(--g1),var(--g2) 45%,rgba(201,162,74,.12)) border-box;color:var(--paper);transition:transform .3s ease,box-shadow .3s ease}}
+@keyframes bkglow{{0%,100%{{box-shadow:0 0 0 rgba(201,162,74,0)}}50%{{box-shadow:0 0 34px rgba(201,162,74,.16)}}}}
+.bk li{{animation:bkglow 7s ease-in-out infinite}}
+.bk li:nth-child(3n+2){{margin-top:46px;animation-delay:-2s}}.bk li:nth-child(3n+3){{margin-top:18px;animation-delay:-4s}}
+.bk li:hover{{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,74,.25)}}
+.bk .fl{{position:absolute;width:62px;height:62px;color:var(--g2);fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.85;pointer-events:none}}
+.bk .fl.a1{{bottom:8px;left:8px;transform:rotate(-90deg)}}.bk .fl.a2{{right:8px;bottom:8px;transform:rotate(180deg)}}
+.bk li:hover .fl{{animation:bkdraw 1.6s ease both;color:var(--g1)}}
+@keyframes bkdraw{{from{{stroke-dashoffset:1}}to{{stroke-dashoffset:0}}}}
+.bk .note{{margin:0;font-family:"Great Vibes","Segoe Script",cursive;font-size:36px;line-height:1.05;color:var(--g1);max-width:11em;text-align:center;align-self:center;padding-top:0}}
+.bk .orn{{display:block;height:1px;margin:0 auto 18px;width:70%;background:linear-gradient(90deg,transparent,var(--g2),transparent);position:relative}}
+.bk .orn::after{{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;background:var(--g2);transform:translateX(-50%) rotate(45deg)}}
+.bk .t{{text-align:center}}
+.bk .t strong{{display:block;font-weight:700;font-size:20px;line-height:1.2;letter-spacing:.01em}}
+.bk .a{{display:block;opacity:.6;font-size:14px;margin-top:3px;letter-spacing:.03em}}
+.bk .act{{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;flex-wrap:wrap}}
+.bk-cta{{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding:11px 22px;border-radius:999px;white-space:nowrap;color:var(--g1);border:1px solid var(--g2);transition:background-color .2s,color .2s,box-shadow .2s}}
+.bk-cta:hover,.bk-cta:focus-visible{{background:linear-gradient(115deg,var(--g2),var(--g1));color:#121211;box-shadow:0 0 22px rgba(201,162,74,.35)}}
+.bk-cta.vid{{border:0;padding:11px 4px;color:var(--paper);opacity:.8;letter-spacing:.05em;text-transform:none;font-size:14px;font-weight:500;background:none;box-shadow:none;border-bottom:1px solid rgba(201,162,74,.5);border-radius:0}}
+.bk-cta.vid:hover,.bk-cta.vid:focus-visible{{opacity:1;color:var(--g1);background:none;box-shadow:none;border-bottom-color:var(--g1)}}
+.vp-books{{background:#0e0e0e!important;color:var(--paper)!important}}
+.vp-books h2,.vp-books p{{color:var(--paper)}}
+@media(max-width:720px){{.bk li,.bk li:nth-child(n){{margin-top:0}}}}
+@media(max-width:520px){{.bk{{grid-template-columns:1fr}}}}
+@media(prefers-reduced-motion:reduce){{.bk li,.bk li:hover .fl{{animation:none!important}}.bk li{{transition:none}}}}
 .vp h2{{font-size:28px;margin:44px 0 16px}}
 </style>
 <script type="application/ld+json">{ld}</script>
@@ -121,11 +148,21 @@ def amazon_url(key):
     return f"https://www.amazon.com/dp/{b['asin']}?tag={BOOKS['tag']}"
 
 
-def book_row(key):
+FL = ('<svg class="fl a{n}" viewBox="0 0 60 60" aria-hidden="true"><use href="#flourish"/></svg>')
+SVGDEF = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flourish" viewBox="0 0 60 60">'
+          '<path pathLength="1" d="M2 58V24C2 11 11 2 24 2H58"/>'
+          '<path pathLength="1" d="M9 58V28C9 18 18 9 28 9H58" opacity=".55"/>'
+          '<path pathLength="1" d="M16 16c7-1 12 3 12 8s-6 8-10 5-1-8 3-7"/>'
+          '<path pathLength="1" d="M34 4c3 3 3 7 0 10M4 34c3 3 7 3 10 0"/></symbol></svg>')
+
+
+def book_row(key, vid=None):
     b = BOOKS["books"][key]
-    return (f'<li style="margin:0 0 14px"><strong>{esc(b["title"])}</strong> <span style="opacity:.7">by {esc(b["author"])}</span><br>'
-            f'<a class="btn btn-y" style="margin-top:8px;display:inline-block" href="{esc(amazon_url(key))}" '
-            f'rel="sponsored nofollow noopener" target="_blank">Get the book on Amazon</a></li>')
+    note = b.get("note") or "Get the book"
+    watch = (f'<a class="bk-cta vid" href="/videos/{vid}/">&#9654;&nbsp; Hear why I picked it</a>' if vid else "")
+    return (f'<li>{FL.format(n=1)}{FL.format(n=2)}<p class="note">{esc(note)}</p><div><i class="orn"></i><div class="t"><strong>{esc(b["title"])}</strong><span class="a">by {esc(b["author"])}</span></div>'
+            f'<div class="act"><a class="bk-cta" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank" '
+            f'aria-label="{esc(b["title"])} on Amazon">Buy on Amazon</a>{watch}</div></div></li>')
 
 
 def books_section(vid):
@@ -133,31 +170,195 @@ def books_section(vid):
     if not keys:
         return ""
     head = "Book from this video" if len(keys) == 1 else "Books from this video"
-    return (f'<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111">'
-            f'<h2 style="margin:0 0 14px;font-size:26px">{head}</h2><ul style="list-style:none;padding:0;margin:0">'
+    return SVGDEF + (f'<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111">'
+            f'<h2 style="margin:0 0 14px;font-size:26px">{head}</h2><ul class="bk">'
             + "".join(book_row(k) for k in keys)
             + f'</ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">{DISCLOSE}</p></section>')
 
 
+
+import math, random
+
+
+TREE_CSS = ""
+TITLES = {}
+
+
+def _bez(p0, p1, p2, p3, t):
+    u = 1 - t
+    x = u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0]
+    y = u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1]
+    dx = 3*u*u*(p1[0]-p0[0]) + 6*u*t*(p2[0]-p1[0]) + 3*t*t*(p3[0]-p2[0])
+    dy = 3*u*u*(p1[1]-p0[1]) + 6*u*t*(p2[1]-p1[1]) + 3*t*t*(p3[1]-p2[1])
+    return x, y, dx, dy
+
+
+BRANCHES = [  # (p0, c1, c2, p3, leaf t values)  bottom to top, left/right interleaved
+    ((498, 790), (420, 770), (330, 745), (225, 775), (.42, .72, 1.0)),
+    ((505, 780), (590, 760), (680, 735), (785, 765), (.42, .72, 1.0)),
+    ((503, 690), (420, 660), (320, 610), (195, 615), (.4, .7, 1.0)),
+    ((498, 680), (580, 650), (690, 600), (805, 605), (.4, .7, 1.0)),
+    ((502, 595), (430, 545), (340, 495), (250, 440), (.6, 1.0)),
+    ((500, 585), (570, 535), (660, 485), (750, 435), (.6, 1.0)),
+    ((500, 505), (440, 445), (390, 385), (335, 300), (.6, 1.0)),
+    ((500, 500), (560, 440), (620, 370), (680, 290), (.6, 1.0)),
+    ((500, 425), (460, 355), (430, 285), (402, 205), (.6, 1.0)),
+    ((500, 420), (540, 350), (570, 275), (598, 195), (.6, 1.0)),
+]
+TRUNK = "M500 885 C488 770 522 650 502 535 C490 455 505 380 500 285"
+
+
+def book_slug(key):
+    t = BOOKS["books"][key]["title"].lower().replace("&", "and").replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def tree_page_body():
+    vids = {}
+    for vid, keys in BOOKS["videos"].items():
+        for k in keys:
+            if vid in TITLES:
+                vids.setdefault(k, vid)
+    order = [k for k in BOOKS["books"] if k in vids]
+    paths = [f'<path class="br" pathLength="1" d="{TRUNK}" style="--d:0s;stroke-width:8"/>']
+    leaves, slots = [], []
+    for i, (p0, c1, c2, p3, ts) in enumerate(BRANCHES):
+        d = f"M{p0[0]} {p0[1]} C{c1[0]} {c1[1]} {c2[0]} {c2[1]} {p3[0]} {p3[1]}"
+        paths.append(f'<path class="br" pathLength="1" d="{d}" style="--d:{.25 + i*.12:.2f}s;stroke-width:{4 if i < 4 else 3}"/>')
+        for j, t in enumerate(ts):
+            x, y, dx, dy = _bez(p0, c1, c2, p3, t)
+            base = math.degrees(math.atan2(dx, -dy))
+            side = -1 if j % 2 == 0 else 1
+            slots.append((x, y, base + side*52 + (12 if p3[0] > 500 else -12)*0))
+    # trunk tip leaf
+    slots.append((500, 285, 0))
+    slots = slots[:len(order)]
+    rnd = random.Random(7)
+    data = []
+    for n, (k, (x, y, a)) in enumerate(zip(order, slots)):
+        b = BOOKS["books"][k]
+        data.append({"s": book_slug(k), "t": b["title"], "a": b["author"], "n": b.get("note", ""), "u": amazon_url(k), "v": f"/videos/{vids[k]}/"})
+        sc = 1.15 + rnd.random()*.35
+        leaves.append(
+            f'<g class="leaf" data-i="{n}" tabindex="0" role="button" aria-label="{esc(b["title"])} by {esc(b["author"])}" '
+            f'transform="translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({sc:.2f})" style="--d:{rnd.random()*5:.1f}s">'
+            f'<title>{esc(b["title"])}</title><path class="lf" d="M0 0C9-7 9-21 0-32C-9-21-9-7 0 0Z"/><path class="vein" d="M0-2V-26"/>'
+            f'<circle class="ring" cy="-16" r="8"/><circle class="hit" cy="-15" r="19"/></g>')
+    sparks = "".join(f'<circle class="sp" cx="{rnd.randint(60,940)}" cy="{rnd.randint(60,860)}" r="{rnd.choice([1,1.3,1.8])}" style="--d:{rnd.random()*6:.1f}s"/>' for _ in range(46))
+    ground = '<path class="br" pathLength="1" d="M300 890 C400 876 450 892 500 886 C560 880 620 892 700 888" style="--d:.1s;stroke-width:2"/>'
+    svg = (f'<svg class="tree" viewBox="0 0 1000 920" role="group" aria-label="A golden tree. Each leaf is a book. Select a leaf to see it.">'
+           '<defs><linearGradient id="gold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a6a25"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#f6e3a1"/></linearGradient></defs>'
+           f'{sparks}{ground}{"".join(paths)}{"".join(leaves)}'
+           '<text class="cap" x="500" y="915" text-anchor="middle">YOU, TODAY</text><text class="cap top" x="500" y="150" text-anchor="middle">BETTER THAN YESTERDAY</text></svg>')
+    sr = "".join(f'<li>{esc(d["t"])} by {esc(d["a"])}: <a href="{esc(d["u"])}" rel="sponsored nofollow noopener">Buy on Amazon</a>, <a href="{d["v"]}">watch why I picked it</a></li>' for d in data)
+    js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    global TREE_CSS
+    css = """<style>
+.vp-wide{max-width:1180px}
+.tw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:20px;align-items:center;margin-top:8px}
+.tree{width:100%;height:auto;display:block;overflow:visible}
+.br{fill:none;stroke:url(#gold);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:grow 2.2s ease forwards;animation-delay:var(--d)}
+@keyframes grow{to{stroke-dashoffset:0}}
+.sp{fill:#f6e3a1;opacity:0;animation:tw 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{0%,100%{opacity:0}50%{opacity:.7}}
+.leaf{cursor:pointer;outline:none}
+.lf{fill:#c9a24a;fill-opacity:.85;stroke:#f6e3a1;stroke-width:.8;transform-origin:0 0;opacity:0;animation:pop .8s ease forwards,glow 4.5s ease-in-out infinite;animation-delay:calc(1.6s + var(--d)*.2),calc(2.6s + var(--d))}
+.vein{stroke:#f6e3a1;stroke-width:.7;fill:none;opacity:.6}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 1px rgba(246,227,161,.3))}50%{filter:drop-shadow(0 0 5px rgba(246,227,161,.75))}}
+.leaf:hover .lf,.leaf:focus-visible .lf{transform:scale(1.3);fill:#f6e3a1}
+.leaf.on .lf{fill:#fff3c4;fill-opacity:1;transform:scale(1.35);animation:none;opacity:1;filter:drop-shadow(0 0 9px #ffe08a) drop-shadow(0 0 20px rgba(255,204,26,.7))}
+.ring{fill:none;stroke:#ffe08a;stroke-width:1.2;opacity:0}
+.leaf.on .ring{animation:ring 1.4s ease-out}
+@keyframes ring{from{opacity:.9;r:6}to{opacity:0;r:42}}
+.hit{fill:transparent}
+.cap{font-family:var(--display);font-size:15px;letter-spacing:.35em;fill:#c9a24a;opacity:0;animation:capin 1.6s ease forwards 2.4s}
+.cap.top{font-size:18px;animation-delay:3.4s;fill:#f6e3a1}
+@keyframes capin{to{opacity:.85}}
+.leaf.seen:not(.on) .lf{fill:#f6e3a1;fill-opacity:1;animation:none;opacity:1;filter:drop-shadow(0 0 7px rgba(255,224,138,.85))}
+.cnt{display:block;margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--g1)}
+.tp{--g1:#f6e3a1;--g2:#c9a24a;position:relative;min-height:360px;padding:70px 30px 44px;border-radius:190px 190px 22px 22px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(180deg,#f6e3a1,#c9a24a 45%,rgba(201,162,74,.12)) border-box;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 0 40px rgba(201,162,74,.12)}
+.tp .hint{font-family:"Great Vibes","Segoe Script",cursive;font-size:34px;line-height:1.1;color:var(--g1);margin:0}
+.tp .hint small{display:block;font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.tp .note{font-family:"Great Vibes","Segoe Script",cursive;font-size:35px;line-height:1.06;color:var(--g1);margin:0 auto 4px;max-width:8.5em}
+.tp .orn{display:block;height:1px;margin:2px auto;width:70%;background:linear-gradient(90deg,transparent,var(--g2),transparent);position:relative}
+.tp .orn::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;background:var(--g2);transform:translateX(-50%) rotate(45deg)}
+.tp strong{display:block;font-size:21px;line-height:1.2}.tp .au{opacity:.6;font-size:14px;letter-spacing:.03em}
+.tp .act{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+.tp .b{display:inline-flex;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding:11px 22px;border-radius:999px;color:var(--g1);border:1px solid var(--g2);transition:background-color .2s,color .2s,box-shadow .2s}
+.tp .b:hover,.tp .b:focus-visible{background:linear-gradient(115deg,var(--g2),var(--g1));color:#121211;box-shadow:0 0 22px rgba(201,162,74,.35)}
+.tp .v{color:var(--paper);opacity:.85;text-decoration:none;font-size:14px;border-bottom:1px solid rgba(201,162,74,.5);padding:11px 4px}
+.tp .v:hover{opacity:1;color:var(--g1)}
+.tp .cnt{margin-top:10px}
+.tp.one{max-width:460px;margin:26px auto 0}.vp-narrow{max-width:720px}.tp .vl{flex-direction:column;gap:2px}.tp .vl .v{padding:6px 4px}\n.tp .sw{animation:swap .55s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:820px){.tw{grid-template-columns:1fr}.tp{min-height:0;padding:64px 22px 34px}}
+@media(prefers-reduced-motion:reduce){.br{animation:none;stroke-dashoffset:0}.lf{animation:none;opacity:1}.sp{animation:none;opacity:.4}.leaf.on .ring{animation:none}}
+</style>
+<noscript><style>.sr{position:static;width:auto;height:auto;clip:auto;white-space:normal}.br{stroke-dashoffset:0;animation:none}.lf{opacity:1;animation:none}</style></noscript>"""
+    TREE_CSS = css
+    script = """<script>(function(){var D=%s;var tp=document.getElementById('tp');var cur=-1;
+function show(i,pulse){if(i===cur&&!pulse)return;cur=i;var d=D[i];
+document.querySelectorAll('.leaf.on').forEach(function(e){e.classList.remove('on')});
+var lf=document.querySelector('.leaf[data-i="'+i+'"]');if(lf){void lf.getBoundingClientRect();lf.classList.add('on','seen')}
+var n=document.querySelectorAll('.leaf.seen').length;
+tp.innerHTML='';var w=document.createElement('div');w.className='sw';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+w.appendChild(el('p','note',d.n));w.appendChild(el('i','orn'));
+var t=el('div');t.appendChild(el('strong','',d.t));t.appendChild(el('span','au','by '+d.a));w.appendChild(t);
+var a=el('div','act');var b=el('a','b','Buy on Amazon');b.href=d.u;b.rel='sponsored nofollow noopener';b.target='_blank';a.appendChild(b);
+var v=el('a','v','\\u25B6  Hear why I picked it');v.href=d.v;a.appendChild(v);w.appendChild(a);w.appendChild(el('span','cnt',n+' of '+D.length+' leaves lit'));tp.appendChild(w);if(pulse&&history.replaceState)history.replaceState(null,'','#'+d.s)}
+document.querySelectorAll('.leaf').forEach(function(l){var i=+l.getAttribute('data-i');
+l.addEventListener('click',function(){show(i,true)});l.addEventListener('mouseenter',function(){show(i)});l.addEventListener('focus',function(){show(i)});
+l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i,true)}})});
+var h=decodeURIComponent((location.hash||'').slice(1));if(h){for(var j=0;j<D.length;j++){if(D[j].s===h){setTimeout(function(k){return function(){show(k,true)}}(j),2400);break}}}
+})();</script>""" % js
+    return (css + '<div class="tw"><div>' + svg + '</div><div class="tp" id="tp" aria-live="polite"><p class="hint">Touch a leaf.<small>Every leaf is a book that helped me grow</small></p></div></div>'
+            f'<ul class="sr">{sr}</ul>' + script)
+
+
 def books_page():
     url = f"{SITE}/books/"
-    desc = "Every book recommended in Cris Calin's videos, with a link to the video where it comes up."
+    desc = "Books for growing a little every day, all recommended in Cris Calin's videos, each with a note on the habit it helps you build."
     byb = {}
     for vid, keys in BOOKS["videos"].items():
         for k in keys:
             byb.setdefault(k, []).append(vid)
-    body = [HEAD.format(title="Books from the videos | Cris Calin", desc=esc(desc), url=url, ogtype="website",
-                        ogtitle="Books from the videos", image=f"{SITE}/img/og-2026.jpg",
-                        ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books from the videos", "url": url}),
+    body = [HEAD.format(title="Better than yesterday, one page at a time | Cris Calin", desc=esc(desc), url=url, ogtype="website",
+                        ogtitle="Better than yesterday, one page at a time", image=f"{SITE}/img/og-2026.jpg",
+                        ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Better than yesterday, one page at a time", "url": url}),
                         cf=CF, fw="100%", ar="16/9"),
-            "<h1>Books from the videos</h1>",
-            f'<p class="vp-meta">Every book I mention, one tap to Amazon. {DISCLOSE}</p>', '<ul style="list-style:none;padding:0">']
-    for k in BOOKS["books"]:
-        if k in byb:
-            body.append(book_row(k))
-    body.append("</ul>")
+            "<h1>Better than yesterday, one page at a time.</h1>", SVGDEF,
+            f'<p class="vp-meta">The books behind my <a href="/videos/">videos</a>, each with the habit it helps you build. {DISCLOSE}</p>', ]
+    body.append(tree_page_body())
     body.append(FOOT.format(year=date.today().year))
-    return "\n".join(body)
+    return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-wide">', 1)
+
+
+def book_page(key, vids_of):
+    b = BOOKS["books"][key]
+    slug = book_slug(key)
+    url = f"{SITE}/books/{slug}/"
+    note = b.get("note", "")
+    title = f"{b['title']} by {b['author']} | Cris Calin"
+    desc = f"{b['title']} by {b['author']}: {note} A book from Cris Calin's videos."
+    tree_page_body()
+    vids_of = [x for x in vids_of if x in TITLES]
+    watch = "".join(f'<a class="v" href="/videos/{vid}/">&#9654;&nbsp; {esc(TITLES.get(vid, "Watch the video"))}</a>' for vid in vids_of)
+    card = (f'<div class="tp one"><div><p class="note">{esc(note)}</p><i class="orn"></i>'
+            f'<strong>{esc(b["title"])}</strong><span class="au">by {esc(b["author"])}</span>'
+            f'<div class="act"><a class="b" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank">Buy on Amazon</a></div>'
+            f'<div class="act vl">{watch}</div></div></div>')
+    body = [HEAD.format(title=esc(title), desc=esc(desc), url=url, ogtype="website", ogtitle=esc(b["title"]),
+                        image=f"{SITE}/img/og-2026.jpg",
+                        ld=json.dumps({"@context": "https://schema.org", "@type": "Book", "name": b["title"], "author": {"@type": "Person", "name": b["author"]}, "url": url}, ensure_ascii=False),
+                        cf=CF, fw="100%", ar="16/9"),
+            TREE_CSS, f'<h1 style="font-size:clamp(28px,4.5vw,44px)">{esc(b["title"])}</h1>',
+            f'<p class="vp-meta">by {esc(b["author"])} &middot; from my videos. {DISCLOSE}</p>', card,
+            f'<p style="text-align:center;margin-top:30px"><a href="/books/#{slug}">&larr; Back to the tree of books</a></p>',
+            FOOT.format(year=date.today().year)]
+    return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-narrow">', 1)
 
 
 def card(v):
@@ -239,9 +440,19 @@ def main():
         others = ([o for o in longs if o["id"] != v["id"]][:2] + [o for o in shorts if o["id"] != v["id"]])[:6]
         write(ROOT / "videos" / v["id"] / "index.html", video_page(v, is_short, others))
     write(ROOT / "videos" / "index.html", index_page(shorts, longs))
+    for v, _ in allv:
+        TITLES[v["id"]] = v["title"]
     write(ROOT / "books" / "index.html", books_page())
+    by = {}
+    for vid, keys in BOOKS["videos"].items():
+        for k in keys:
+            by.setdefault(k, []).append(vid)
+    for k, vl in by.items():
+        if k in BOOKS["books"] and any(x in TITLES for x in vl):
+            write(ROOT / "books" / book_slug(k) / "index.html", book_page(k, vl))
     newest = max((v.get("published", "") for v, _ in allv), default="") or None
     entries = [(SITE + "/", newest), (SITE + "/videos/", newest), (SITE + "/books/", newest)]
+    entries += [(f"{SITE}/books/{book_slug(k)}/", newest) for k in BOOKS["books"] if any(k in l and vv in TITLES for vv, l in BOOKS["videos"].items())]
     entries += [(f"{SITE}/videos/{v['id']}/", v.get("published") or None) for v, _ in allv]
     write(ROOT / "sitemap.xml", sitemap(entries))
     print(f"built {len(allv)} video pages")

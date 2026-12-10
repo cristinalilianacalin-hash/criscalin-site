@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Great+Vibes&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
 .vp{max-width:880px;margin:0 auto;padding:40px var(--pad,22px) 70px}
@@ -33,6 +33,33 @@
 .vp-list a{color:inherit;text-decoration:none;display:block}
 .vp-list img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .vp-list span{display:block;margin-top:8px;font-weight:600;line-height:1.25}
+.vp-wide{max-width:1120px}
+.bk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 28px;align-items:start}
+.bk li{--g1:#f6e3a1;--g2:#c9a24a;--g3:#8a6a25;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:300px;padding:62px 30px 40px;border-radius:190px 190px 22px 22px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(180deg,var(--g1),var(--g2) 45%,rgba(201,162,74,.12)) border-box;color:var(--paper);transition:transform .3s ease,box-shadow .3s ease}
+@keyframes bkglow{0%,100%{box-shadow:0 0 0 rgba(201,162,74,0)}50%{box-shadow:0 0 34px rgba(201,162,74,.16)}}
+.bk li{animation:bkglow 7s ease-in-out infinite}
+.bk li:nth-child(3n+2){margin-top:46px;animation-delay:-2s}.bk li:nth-child(3n+3){margin-top:18px;animation-delay:-4s}
+.bk li:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,74,.25)}
+.bk .fl{position:absolute;width:62px;height:62px;color:var(--g2);fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.85;pointer-events:none}
+.bk .fl.a1{bottom:8px;left:8px;transform:rotate(-90deg)}.bk .fl.a2{right:8px;bottom:8px;transform:rotate(180deg)}
+.bk li:hover .fl{animation:bkdraw 1.6s ease both;color:var(--g1)}
+@keyframes bkdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bk .note{margin:0;font-family:"Great Vibes","Segoe Script",cursive;font-size:36px;line-height:1.05;color:var(--g1);max-width:11em;text-align:center;align-self:center;padding-top:0}
+.bk .orn{display:block;height:1px;margin:0 auto 18px;width:70%;background:linear-gradient(90deg,transparent,var(--g2),transparent);position:relative}
+.bk .orn::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;background:var(--g2);transform:translateX(-50%) rotate(45deg)}
+.bk .t{text-align:center}
+.bk .t strong{display:block;font-weight:700;font-size:20px;line-height:1.2;letter-spacing:.01em}
+.bk .a{display:block;opacity:.6;font-size:14px;margin-top:3px;letter-spacing:.03em}
+.bk .act{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.bk-cta{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding:11px 22px;border-radius:999px;white-space:nowrap;color:var(--g1);border:1px solid var(--g2);transition:background-color .2s,color .2s,box-shadow .2s}
+.bk-cta:hover,.bk-cta:focus-visible{background:linear-gradient(115deg,var(--g2),var(--g1));color:#121211;box-shadow:0 0 22px rgba(201,162,74,.35)}
+.bk-cta.vid{border:0;padding:11px 4px;color:var(--paper);opacity:.8;letter-spacing:.05em;text-transform:none;font-size:14px;font-weight:500;background:none;box-shadow:none;border-bottom:1px solid rgba(201,162,74,.5);border-radius:0}
+.bk-cta.vid:hover,.bk-cta.vid:focus-visible{opacity:1;color:var(--g1);background:none;box-shadow:none;border-bottom-color:var(--g1)}
+.vp-books{background:#0e0e0e!important;color:var(--paper)!important}
+.vp-books h2,.vp-books p{color:var(--paper)}
+@media(max-width:720px){.bk li,.bk li:nth-child(n){margin-top:0}}
+@media(max-width:520px){.bk{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bk li,.bk li:hover .fl{animation:none!important}.bk li{transition:none}}
 .vp h2{font-size:28px;margin:44px 0 16px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Your meeting ended. Your mind didn't.", "description": "Switching tasks before you finish leaves \"attention residue\" (Sophie Leroy). The fix: before you switch, write two lines. Where I stopped. What I do next.…", "thumbnailUrl": ["https://i.ytimg.com/vi/xgm-FS5eFAQ/hqdefault.jpg"], "embedUrl": "https://www.youtube-nocookie.com/embed/xgm-FS5eFAQ", "contentUrl": "https://www.youtube.com/shorts/xgm-FS5eFAQ", "url": "https://criscalin.com/videos/xgm-FS5eFAQ/", "inLanguage": "en", "author": {"@type": "Person", "name": "Cris Calin", "url": "https://criscalin.com/"}, "uploadDate": "2026-11-29T00:00:00Z"}</script>
@@ -52,7 +79,7 @@
 <p>Follow for one small step a day.<br>I&#x27;m Cris. Better than yesterday.</p>
 <p>#focus #productivity #worklife #shorts</p>
 <p>Book:<br>Deep Work — Cal Newport<br><a href="https://www.amazon.com/dp/1455586692?tag=criscalin-20" rel="nofollow noopener">https://www.amazon.com/dp/1455586692?tag=criscalin-20</a><br>As an Amazon Associate I earn from qualifying purchases.<br>All the books from my videos: <a href="https://criscalin.com/books/" rel="nofollow noopener">https://criscalin.com/books/</a></p></div>
-<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111"><h2 style="margin:0 0 14px;font-size:26px">Book from this video</h2><ul style="list-style:none;padding:0;margin:0"><li style="margin:0 0 14px"><strong>Deep Work</strong> <span style="opacity:.7">by Cal Newport</span><br><a class="btn btn-y" style="margin-top:8px;display:inline-block" href="https://www.amazon.com/dp/1455586692?tag=criscalin-20" rel="sponsored nofollow noopener" target="_blank">Get the book on Amazon</a></li></ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">As an Amazon Associate I earn from qualifying purchases.</p></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flourish" viewBox="0 0 60 60"><path pathLength="1" d="M2 58V24C2 11 11 2 24 2H58"/><path pathLength="1" d="M9 58V28C9 18 18 9 28 9H58" opacity=".55"/><path pathLength="1" d="M16 16c7-1 12 3 12 8s-6 8-10 5-1-8 3-7"/><path pathLength="1" d="M34 4c3 3 3 7 0 10M4 34c3 3 7 3 10 0"/></symbol></svg><section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111"><h2 style="margin:0 0 14px;font-size:26px">Book from this video</h2><ul class="bk"><li><svg class="fl a1" viewBox="0 0 60 60" aria-hidden="true"><use href="#flourish"/></svg><svg class="fl a2" viewBox="0 0 60 60" aria-hidden="true"><use href="#flourish"/></svg><p class="note">Protect one hour of deep focus.</p><div><i class="orn"></i><div class="t"><strong>Deep Work</strong><span class="a">by Cal Newport</span></div><div class="act"><a class="bk-cta" href="https://www.amazon.com/dp/1455586692?tag=criscalin-20" rel="sponsored nofollow noopener" target="_blank" aria-label="Deep Work on Amazon">Buy on Amazon</a></div></div></li></ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">As an Amazon Associate I earn from qualifying purchases.</p></section>
 <div class="vp-cta"><a class="btn btn-y" href="https://www.youtube.com/@criscalin?sub_confirmation=1">Subscribe on YouTube</a><a class="btn btn-ghost" href="https://www.youtube.com/shorts/xgm-FS5eFAQ">Watch on YouTube</a></div>
 <aside class="vp-news" style="margin:40px 0;padding:24px 26px;border-radius:14px;background:#f5c400;color:#111"><h2 style="margin:0 0 8px;font-size:26px">One small step a week, in your inbox.</h2><p style="margin:0 0 16px">Get the free guide <em>Calm before you answer: 7 small steps for the hard moments at work</em>. One short email a week. Unsubscribe anytime.</p><a class="btn btn-k" href="https://criscalin.beehiiv.com/subscribe" rel="noopener">Get the free guide</a></aside>
 <h2>More from Cris</h2>

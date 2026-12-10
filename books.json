@@ -4,127 +4,152 @@
   "EI": {
    "title": "Emotional Intelligence",
    "author": "Daniel Goleman",
-   "asin": "055338371X"
+   "asin": "055338371X",
+   "note": "Learn to read the room first."
   },
   "ESS": {
    "title": "Essentialism",
    "author": "Greg McKeown",
-   "asin": "0804137382"
+   "asin": "0804137382",
+   "note": "Say no. Keep what matters."
   },
   "LIST": {
    "title": "You're Not Listening",
    "author": "Kate Murphy",
-   "asin": "1250779871"
+   "asin": "1250779871",
+   "note": "Practice really hearing them."
   },
   "CHG": {
    "title": "How to Change",
    "author": "Katy Milkman",
-   "asin": "059308375X"
+   "asin": "059308375X",
+   "note": "Start your new habit here."
   },
   "NOCLUB": {
    "title": "The No Club",
    "author": "Babcock, Peyser, Vesterlund & Weingart",
-   "asin": "1982152346"
+   "asin": "1982152346",
+   "note": "Stop saying yes to everything."
   },
   "GT": {
    "title": "Give and Take",
    "author": "Adam Grant",
-   "asin": "0143124986"
+   "asin": "0143124986",
+   "note": "Be generous without burning out."
   },
   "CMAP": {
    "title": "The Culture Map",
    "author": "Erin Meyer",
-   "asin": "1610392507"
+   "asin": "1610392507",
+   "note": "Decode how your team really talks."
   },
   "FEAR": {
    "title": "The Fearless Organization",
    "author": "Amy Edmondson",
-   "asin": "1119477247"
+   "asin": "1119477247",
+   "note": "Make it safe to speak up."
   },
   "BURN": {
    "title": "Burnout",
    "author": "Emily & Amelia Nagoski",
-   "asin": "1984817809"
+   "asin": "1984817809",
+   "note": "Finish the stress cycle tonight."
   },
   "DC": {
    "title": "Difficult Conversations",
    "author": "Stone, Patton & Heen",
-   "asin": "0143118447"
+   "asin": "0143118447",
+   "note": "Walk into the hard talk ready."
   },
   "DW": {
    "title": "Deep Work",
    "author": "Cal Newport",
-   "asin": "1455586692"
+   "asin": "1455586692",
+   "note": "Protect one hour of deep focus."
   },
   "RC": {
    "title": "Radical Candor",
    "author": "Kim Scott",
-   "asin": "1250103509"
+   "asin": "1250103509",
+   "note": "Care and be honest. Both."
   },
   "NSD": {
    "title": "Never Split the Difference",
    "author": "Chris Voss",
-   "asin": "0062407805"
+   "asin": "0062407805",
+   "note": "Negotiate without the fight."
   },
   "GAS": {
    "title": "The Gaslight Effect",
    "author": "Robin Stern",
-   "asin": "0767924452"
+   "asin": "0767924452",
+   "note": "Trust your own read again."
   },
   "TFF": {
    "title": "Thanks for the Feedback",
    "author": "Stone & Heen",
-   "asin": "0670014664"
+   "asin": "0670014664",
+   "note": "Take feedback without flinching."
   },
   "EA": {
    "title": "Emotional Agility",
    "author": "Susan David",
-   "asin": "1592409490"
+   "asin": "1592409490",
+   "note": "Feel it, then choose your move."
   },
   "WHO": {
    "title": "Who: The A Method for Hiring",
    "author": "Geoff Smart & Randy Street",
-   "asin": "0345504194"
+   "asin": "0345504194",
+   "note": "Hire the right person, first time."
   },
   "CHAT": {
    "title": "Chatter",
    "author": "Ethan Kross",
-   "asin": "0525575243"
+   "asin": "0525575243",
+   "note": "Quiet the voice in your head."
   },
   "AH": {
    "title": "Atomic Habits",
    "author": "James Clear",
-   "asin": "0735211299"
+   "asin": "0735211299",
+   "note": "One tiny habit, every day."
   },
   "INS": {
    "title": "Insight",
    "author": "Tasha Eurich",
-   "asin": "0525573941"
+   "asin": "0525573941",
+   "note": "See yourself as others do."
   },
   "POW": {
    "title": "Power",
    "author": "Jeffrey Pfeffer",
-   "asin": "0061789089"
+   "asin": "0061789089",
+   "note": "Build influence, honestly."
   },
   "TFS": {
    "title": "Thinking, Fast and Slow",
    "author": "Daniel Kahneman",
-   "asin": "0374533555"
+   "asin": "0374533555",
+   "note": "Slow down your fast judgments."
   },
   "MULT": {
    "title": "Multipliers",
    "author": "Liz Wiseman",
-   "asin": "0062663070"
+   "asin": "0062663070",
+   "note": "Bring out their best thinking."
   },
   "CC": {
    "title": "Crucial Conversations",
    "author": "Patterson, Grenny, McMillan & Switzler",
-   "asin": "0071771328"
+   "asin": "0071771328",
+   "note": "Say it when the stakes are high."
   },
   "CHIMP": {
    "title": "The Chimp Paradox",
    "author": "Steve Peters",
-   "asin": "039916359X"
+   "asin": "039916359X",
+   "note": "Calm your inner chimp."
   }
  },
  "videos": {
