@@ -153,17 +153,17 @@ def books_section(vid):
 
 def books_page():
     url = f"{SITE}/books/"
-    desc = "Every book recommended in Cris Calin's videos, with a link to the video where it comes up."
+    desc = "Books that help you grow, all recommended in Cris Calin's videos, each with a note on the habit it helps you build."
     byb = {}
     for vid, keys in BOOKS["videos"].items():
         for k in keys:
             byb.setdefault(k, []).append(vid)
-    body = [HEAD.format(title="Books from the videos | Cris Calin", desc=esc(desc), url=url, ogtype="website",
-                        ogtitle="Books from the videos", image=f"{SITE}/img/og-2026.jpg",
-                        ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books from the videos", "url": url}),
+    body = [HEAD.format(title="Books that help you grow | Cris Calin", desc=esc(desc), url=url, ogtype="website",
+                        ogtitle="Books that help you grow", image=f"{SITE}/img/og-2026.jpg",
+                        ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books that help you grow", "url": url}),
                         cf=CF, fw="100%", ar="16/9"),
-            "<h1>Books from the videos</h1>",
-            f'<p class="vp-meta">Every book I mention, with a note on what it helps you change. {DISCLOSE}</p>', '<ul class="bk">']
+            "<h1>Books that help you grow</h1>",
+            f'<p class="vp-meta">Every one of these came up in my <a href="/videos/">videos</a>, with a note on what it helps you change. {DISCLOSE}</p>', '<ul class="bk">']
     for k in BOOKS["books"]:
         if k in byb:
             body.append(book_row(k))
