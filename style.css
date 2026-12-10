@@ -391,3 +391,11 @@ section[id],.longs-h{scroll-margin-top:76px}
 .door-state{border-color:rgba(201,162,74,.55);color:#f1ede4}
 .is-here .door-state{background:#ffcc1a;color:#111;border-color:#ffcc1a}
 .door:not(.is-here) a:hover .door-state{background:rgba(201,162,74,.18)}
+
+/* why: dark, continuous with the sections around it */
+.why{background:var(--k);color:var(--paper);border-top:1px solid rgba(201,162,74,.25)}
+.why-photo img{box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.why .prose,.why .prose p{color:#dcd8cf}
+.why .prose .first{color:var(--paper)}
+.why .prose .closing{color:var(--y)}
+.why h2{color:var(--paper)}
