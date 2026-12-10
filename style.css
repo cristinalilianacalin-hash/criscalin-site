@@ -339,3 +339,22 @@ html,body{overflow-x:clip}
 .vpop.wide .vpop-in{width:min(980px,92vw,calc((88vh - 60px)*16/9))}
 .vpop.wide .short-frame{aspect-ratio:16/9}
 @media(max-width:700px){.longs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.longs li{scroll-snap-align:start}}
+
+/* home: tree teaser (replaces Bouncer / Kumiko block) */
+.tree-teaser{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:20px;align-items:center;text-decoration:none;color:var(--paper);padding:18px 22px;border-radius:18px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(160deg,#f6e3a1,#c9a24a 45%,rgba(201,162,74,.15)) border-box;transition:transform .25s ease,box-shadow .25s ease}
+.tree-teaser:hover,.tree-teaser:focus-visible{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 30px rgba(201,162,74,.15)}
+.tt-tree{width:100%;height:auto;overflow:visible}
+.tt-br{fill:none;stroke:url(#ttg);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ttgrow 2.2s ease forwards;animation-delay:var(--d)}
+@keyframes ttgrow{to{stroke-dashoffset:0}}
+.tt-lf{fill:#c9a24a;fill-opacity:.85;animation:ttglow 4.5s ease-in-out infinite;animation-delay:var(--d)}
+.tt-lit{fill:#fff3c4;fill-opacity:1}
+@keyframes ttglow{0%,100%{filter:drop-shadow(0 0 1px rgba(246,227,161,.3))}50%{filter:drop-shadow(0 0 6px rgba(246,227,161,.85))}}
+.tt-cap{font-family:var(--display);font-size:34px;letter-spacing:.3em;fill:#c9a24a}
+.tt-top{fill:#f6e3a1;font-size:30px}
+.tt-text{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:#dcd8cf}
+.tt-text strong{color:#f6e3a1;font-size:19px;line-height:1.25}
+.tt-text em{font-family:var(--serif);color:#f6e3a1}
+.gbtn{display:inline-flex;font-weight:600;font-size:13px;letter-spacing:.09em;text-transform:uppercase;padding:10px 20px;border-radius:999px;color:#f6e3a1;border:1px solid #c9a24a;margin-top:4px;transition:background-color .2s,color .2s}
+.tree-teaser:hover .gbtn,.tree-teaser:focus-visible .gbtn{background:linear-gradient(115deg,#c9a24a,#f6e3a1);color:#121211}
+@media(max-width:520px){.tree-teaser{grid-template-columns:96px 1fr;gap:14px;padding:14px}}
+@media(prefers-reduced-motion:reduce){.tt-br{animation:none;stroke-dashoffset:0}.tt-lf{animation:none}}
