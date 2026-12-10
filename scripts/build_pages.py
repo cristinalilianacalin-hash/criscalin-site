@@ -180,6 +180,10 @@ def books_section(vid):
 import math, random
 
 
+TREE_CSS = ""
+TITLES = {}
+
+
 def _bez(p0, p1, p2, p3, t):
     u = 1 - t
     x = u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0]
@@ -204,12 +208,18 @@ BRANCHES = [  # (p0, c1, c2, p3, leaf t values)  bottom to top, left/right inter
 TRUNK = "M500 885 C488 770 522 650 502 535 C490 455 505 380 500 285"
 
 
+def book_slug(key):
+    t = BOOKS["books"][key]["title"].lower().replace("&", "and").replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
 def tree_page_body():
-    order = [k for k in BOOKS["books"] if any(k in v for v in BOOKS["videos"].values())]
     vids = {}
     for vid, keys in BOOKS["videos"].items():
         for k in keys:
-            vids.setdefault(k, vid)
+            if vid in TITLES:
+                vids.setdefault(k, vid)
+    order = [k for k in BOOKS["books"] if k in vids]
     paths = [f'<path class="br" pathLength="1" d="{TRUNK}" style="--d:0s;stroke-width:8"/>']
     leaves, slots = [], []
     for i, (p0, c1, c2, p3, ts) in enumerate(BRANCHES):
@@ -227,7 +237,7 @@ def tree_page_body():
     data = []
     for n, (k, (x, y, a)) in enumerate(zip(order, slots)):
         b = BOOKS["books"][k]
-        data.append({"t": b["title"], "a": b["author"], "n": b.get("note", ""), "u": amazon_url(k), "v": f"/videos/{vids[k]}/"})
+        data.append({"s": book_slug(k), "t": b["title"], "a": b["author"], "n": b.get("note", ""), "u": amazon_url(k), "v": f"/videos/{vids[k]}/"})
         sc = 1.15 + rnd.random()*.35
         leaves.append(
             f'<g class="leaf" data-i="{n}" tabindex="0" role="button" aria-label="{esc(b["title"])} by {esc(b["author"])}" '
@@ -242,6 +252,7 @@ def tree_page_body():
            '<text class="cap" x="500" y="915" text-anchor="middle">YOU, TODAY</text><text class="cap top" x="500" y="150" text-anchor="middle">BETTER THAN YESTERDAY</text></svg>')
     sr = "".join(f'<li>{esc(d["t"])} by {esc(d["a"])}: <a href="{esc(d["u"])}" rel="sponsored nofollow noopener">Buy on Amazon</a>, <a href="{d["v"]}">watch why I picked it</a></li>' for d in data)
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    global TREE_CSS
     css = """<style>
 .vp-wide{max-width:1180px}
 .tw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:20px;align-items:center;margin-top:8px}
@@ -279,13 +290,14 @@ def tree_page_body():
 .tp .v{color:var(--paper);opacity:.85;text-decoration:none;font-size:14px;border-bottom:1px solid rgba(201,162,74,.5);padding:11px 4px}
 .tp .v:hover{opacity:1;color:var(--g1)}
 .tp .cnt{margin-top:10px}
-.tp .sw{animation:swap .55s ease both}
+.tp.one{max-width:460px;margin:26px auto 0}.vp-narrow{max-width:720px}.tp .vl{flex-direction:column;gap:2px}.tp .vl .v{padding:6px 4px}\n.tp .sw{animation:swap .55s ease both}
 @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:820px){.tw{grid-template-columns:1fr}.tp{min-height:0;padding:64px 22px 34px}}
 @media(prefers-reduced-motion:reduce){.br{animation:none;stroke-dashoffset:0}.lf{animation:none;opacity:1}.sp{animation:none;opacity:.4}.leaf.on .ring{animation:none}}
 </style>
 <noscript><style>.sr{position:static;width:auto;height:auto;clip:auto;white-space:normal}.br{stroke-dashoffset:0;animation:none}.lf{opacity:1;animation:none}</style></noscript>"""
+    TREE_CSS = css
     script = """<script>(function(){var D=%s;var tp=document.getElementById('tp');var cur=-1;
 function show(i,pulse){if(i===cur&&!pulse)return;cur=i;var d=D[i];
 document.querySelectorAll('.leaf.on').forEach(function(e){e.classList.remove('on')});
@@ -296,10 +308,11 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.tex
 w.appendChild(el('p','note',d.n));w.appendChild(el('i','orn'));
 var t=el('div');t.appendChild(el('strong','',d.t));t.appendChild(el('span','au','by '+d.a));w.appendChild(t);
 var a=el('div','act');var b=el('a','b','Buy on Amazon');b.href=d.u;b.rel='sponsored nofollow noopener';b.target='_blank';a.appendChild(b);
-var v=el('a','v','\\u25B6  Hear why I picked it');v.href=d.v;a.appendChild(v);w.appendChild(a);w.appendChild(el('span','cnt',n+' of '+D.length+' leaves lit'));tp.appendChild(w)}
+var v=el('a','v','\\u25B6  Hear why I picked it');v.href=d.v;a.appendChild(v);w.appendChild(a);w.appendChild(el('span','cnt',n+' of '+D.length+' leaves lit'));tp.appendChild(w);if(pulse&&history.replaceState)history.replaceState(null,'','#'+d.s)}
 document.querySelectorAll('.leaf').forEach(function(l){var i=+l.getAttribute('data-i');
 l.addEventListener('click',function(){show(i,true)});l.addEventListener('mouseenter',function(){show(i)});l.addEventListener('focus',function(){show(i)});
 l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i,true)}})});
+var h=decodeURIComponent((location.hash||'').slice(1));if(h){for(var j=0;j<D.length;j++){if(D[j].s===h){setTimeout(function(k){return function(){show(k,true)}}(j),2400);break}}}
 })();</script>""" % js
     return (css + '<div class="tw"><div>' + svg + '</div><div class="tp" id="tp" aria-live="polite"><p class="hint">Touch a leaf.<small>Every leaf is a book that helped me grow</small></p></div></div>'
             f'<ul class="sr">{sr}</ul>' + script)
@@ -321,6 +334,31 @@ def books_page():
     body.append(tree_page_body())
     body.append(FOOT.format(year=date.today().year))
     return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-wide">', 1)
+
+
+def book_page(key, vids_of):
+    b = BOOKS["books"][key]
+    slug = book_slug(key)
+    url = f"{SITE}/books/{slug}/"
+    note = b.get("note", "")
+    title = f"{b['title']} by {b['author']} | Cris Calin"
+    desc = f"{b['title']} by {b['author']}: {note} A book from Cris Calin's videos."
+    tree_page_body()
+    vids_of = [x for x in vids_of if x in TITLES]
+    watch = "".join(f'<a class="v" href="/videos/{vid}/">&#9654;&nbsp; {esc(TITLES.get(vid, "Watch the video"))}</a>' for vid in vids_of)
+    card = (f'<div class="tp one"><div><p class="note">{esc(note)}</p><i class="orn"></i>'
+            f'<strong>{esc(b["title"])}</strong><span class="au">by {esc(b["author"])}</span>'
+            f'<div class="act"><a class="b" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank">Buy on Amazon</a></div>'
+            f'<div class="act vl">{watch}</div></div></div>')
+    body = [HEAD.format(title=esc(title), desc=esc(desc), url=url, ogtype="website", ogtitle=esc(b["title"]),
+                        image=f"{SITE}/img/og-2026.jpg",
+                        ld=json.dumps({"@context": "https://schema.org", "@type": "Book", "name": b["title"], "author": {"@type": "Person", "name": b["author"]}, "url": url}, ensure_ascii=False),
+                        cf=CF, fw="100%", ar="16/9"),
+            TREE_CSS, f'<h1 style="font-size:clamp(28px,4.5vw,44px)">{esc(b["title"])}</h1>',
+            f'<p class="vp-meta">by {esc(b["author"])} &middot; from my videos. {DISCLOSE}</p>', card,
+            f'<p style="text-align:center;margin-top:30px"><a href="/books/#{slug}">&larr; Back to the tree of books</a></p>',
+            FOOT.format(year=date.today().year)]
+    return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-narrow">', 1)
 
 
 def card(v):
@@ -402,9 +440,19 @@ def main():
         others = ([o for o in longs if o["id"] != v["id"]][:2] + [o for o in shorts if o["id"] != v["id"]])[:6]
         write(ROOT / "videos" / v["id"] / "index.html", video_page(v, is_short, others))
     write(ROOT / "videos" / "index.html", index_page(shorts, longs))
+    for v, _ in allv:
+        TITLES[v["id"]] = v["title"]
     write(ROOT / "books" / "index.html", books_page())
+    by = {}
+    for vid, keys in BOOKS["videos"].items():
+        for k in keys:
+            by.setdefault(k, []).append(vid)
+    for k, vl in by.items():
+        if k in BOOKS["books"] and any(x in TITLES for x in vl):
+            write(ROOT / "books" / book_slug(k) / "index.html", book_page(k, vl))
     newest = max((v.get("published", "") for v, _ in allv), default="") or None
     entries = [(SITE + "/", newest), (SITE + "/videos/", newest), (SITE + "/books/", newest)]
+    entries += [(f"{SITE}/books/{book_slug(k)}/", newest) for k in BOOKS["books"] if any(k in l and vv in TITLES for vv, l in BOOKS["videos"].items())]
     entries += [(f"{SITE}/videos/{v['id']}/", v.get("published") or None) for v, _ in allv]
     write(ROOT / "sitemap.xml", sitemap(entries))
     print(f"built {len(allv)} video pages")
