@@ -53,19 +53,21 @@ HEAD = """<!DOCTYPE html>
 .vp-list a{{color:inherit;text-decoration:none;display:block}}
 .vp-list img{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}}
 .vp-list span{{display:block;margin-top:8px;font-weight:600;line-height:1.25}}
-.bk{{list-style:none;padding:0;margin:0;max-width:680px}}
-.bk li{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}}
+.vp-wide{{max-width:1080px}}
+.bk{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:18px}}
+.bk li{{display:flex;flex-direction:column;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--k2)}}
 .bk .t{{min-width:0}}.bk strong{{display:block;font-weight:700;font-size:23px;line-height:1.2}}
-.bk .a{{display:block;opacity:.65;font-size:16px;margin-top:1px}}
-.bk .bk-why{{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--y);text-decoration:none;border-bottom:1px solid rgba(255,204,26,.4)}}
-.bk .bk-why:hover{{border-bottom-color:var(--y)}}
-.bk-cta{{flex:none;width:330px;text-decoration:none;font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;font-size:27px;line-height:1;color:var(--y);border:1.5px solid rgba(255,204,26,.6);border-radius:999px;padding:7px 18px 6px;text-align:center;transition:background-color .15s,border-color .15s,color .15s}}
+.bk .a{{display:block;opacity:.65;font-size:16px;margin-top:2px}}
+.bk .act{{display:flex;gap:10px;margin-top:auto}}
+.bk-cta{{flex:1 1 0;text-decoration:none;font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;font-size:23px;line-height:1;white-space:nowrap;color:var(--y);border:1.5px solid rgba(255,204,26,.6);border-radius:999px;padding:7px 12px 6px;text-align:center;transition:background-color .15s,border-color .15s,color .15s}}
 .bk-cta:hover,.bk-cta:focus-visible{{background:var(--y);color:var(--k);border-color:var(--y)}}
 .bk-cta small{{display:block;font-family:var(--display);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-top:2px}}
-.vp-books .bk li{{border-color:#e4dcc0}}
+.bk-cta.vid{{flex:0 0 28%;color:var(--paper);border-color:rgba(244,241,234,.4)}}
+.bk-cta.vid:hover,.bk-cta.vid:focus-visible{{background:var(--paper);color:var(--k);border-color:var(--paper)}}
+.vp-books .bk li{{background:#fffdf3;border-color:#e4dcc0}}
 .vp-books .bk-cta{{color:#111;border-color:#111}}
 .vp-books .bk-cta:hover,.vp-books .bk-cta:focus-visible{{background:#111;color:#ffcc1a}}
-@media(max-width:620px){{.bk li{{flex-direction:column;align-items:flex-start;gap:8px}}.bk-cta{{width:100%}}}}
+@media(max-width:520px){{.bk{{grid-template-columns:1fr}}.bk .act{{flex-direction:column}}.bk-cta.vid{{flex:1 1 auto}}}}
 .vp h2{{font-size:28px;margin:44px 0 16px}}
 </style>
 <script type="application/ld+json">{ld}</script>
@@ -137,10 +139,10 @@ def amazon_url(key):
 def book_row(key, vid=None):
     b = BOOKS["books"][key]
     note = b.get("note") or "Get the book"
-    why = f'<a class="bk-why" href="/videos/{vid}/">&#9654; Hear why I picked it</a>' if vid else ""
-    return (f'<li><div class="t"><strong>{esc(b["title"])}</strong><span class="a">by {esc(b["author"])}</span>{why}</div>'
-            f'<a class="bk-cta" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank" '
-            f'aria-label="{esc(b["title"])} on Amazon: {esc(note)}">{esc(note)}<small>Buy on Amazon</small></a></li>')
+    watch = (f'<a class="bk-cta vid" href="/videos/{vid}/">Hear why<small>Watch the video</small></a>' if vid else "")
+    return (f'<li><div class="t"><strong>{esc(b["title"])}</strong><span class="a">by {esc(b["author"])}</span></div>'
+            f'<div class="act"><a class="bk-cta" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank" '
+            f'aria-label="{esc(b["title"])} on Amazon: {esc(note)}">{esc(note)}<small>Buy on Amazon</small></a>{watch}</div></li>')
 
 
 def books_section(vid):
@@ -172,7 +174,7 @@ def books_page():
             body.append(book_row(k, byb[k][0]))
     body.append("</ul>")
     body.append(FOOT.format(year=date.today().year))
-    return "\n".join(body)
+    return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-wide">', 1)
 
 
 def card(v):
