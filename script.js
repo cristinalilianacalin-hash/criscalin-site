@@ -85,12 +85,22 @@
         img.sizes = "(max-width: 900px) 100vw, 33vw";
         img.onerror = function () { img.onerror = null; img.removeAttribute("srcset"); img.src = "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg"; };
       } else {
-        img.src = "https://i.ytimg.com/vi/" + v.id + "/" + (wide ? "maxresdefault" : "oar2") + ".jpg";
-        img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; };
+        var yt = "https://i.ytimg.com/vi/" + v.id + "/";
+        if (wide) {
+          img.src = yt + "maxresdefault.jpg";
+          img.onerror = function () { img.onerror = null; img.src = yt + "hqdefault.jpg"; };
+        } else {
+          /* her own cover file first (1080x1920), then YouTube's vertical frame, then the small one */
+          img.src = "/img/shorts/hi/" + v.id + ".webp";
+          img.onerror = function () {
+            img.onerror = function () { img.onerror = null; img.src = yt + "hqdefault.jpg"; };
+            img.src = yt + "oar2.jpg";
+          };
+        }
       }
       img.alt = "";
       img.loading = "lazy";
-      img.width = wide ? 1280 : 720; img.height = wide ? 720 : 1280;
+      img.width = wide ? 1280 : 1080; img.height = wide ? 720 : 1920;
       thumb.appendChild(img);
       var t = document.createElement("span");
       t.className = "short-title";
