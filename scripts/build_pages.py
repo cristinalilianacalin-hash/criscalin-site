@@ -36,7 +36,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
 .vp{{max-width:880px;margin:0 auto;padding:40px var(--pad,22px) 70px}}
@@ -53,6 +53,17 @@ HEAD = """<!DOCTYPE html>
 .vp-list a{{color:inherit;text-decoration:none;display:block}}
 .vp-list img{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}}
 .vp-list span{{display:block;margin-top:8px;font-weight:600;line-height:1.25}}
+.bk{{list-style:none;padding:0;margin:0}}
+.bk li{{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}}
+.bk .t{{min-width:0}}.bk strong{{display:block;font-weight:700;font-size:18px;line-height:1.25}}
+.bk .a{{display:block;opacity:.65;font-size:15px;margin-top:2px}}
+.bk-cta{{flex:none;text-decoration:none;font-family:"Caveat","Segoe Script",cursive;font-weight:600;font-size:22px;line-height:1.1;color:var(--y);border:1.5px solid rgba(255,204,26,.45);border-radius:999px;padding:9px 18px;text-align:center;max-width:15.5em;transition:background-color .15s,border-color .15s,color .15s}}
+.bk-cta:hover,.bk-cta:focus-visible{{background:var(--y);color:var(--k);border-color:var(--y)}}
+.bk-cta small{{display:block;font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:3px}}
+.vp-books .bk li{{border-color:#e4dcc0}}
+.vp-books .bk-cta{{color:#111;border-color:#111}}
+.vp-books .bk-cta:hover,.vp-books .bk-cta:focus-visible{{background:#111;color:#ffcc1a}}
+@media(max-width:560px){{.bk li{{flex-direction:column;align-items:flex-start;gap:10px}}.bk-cta{{width:100%;max-width:none}}}}
 .vp h2{{font-size:28px;margin:44px 0 16px}}
 </style>
 <script type="application/ld+json">{ld}</script>
@@ -123,9 +134,10 @@ def amazon_url(key):
 
 def book_row(key):
     b = BOOKS["books"][key]
-    return (f'<li style="margin:0 0 14px"><strong>{esc(b["title"])}</strong> <span style="opacity:.7">by {esc(b["author"])}</span><br>'
-            f'<a class="btn btn-y" style="margin-top:8px;display:inline-block" href="{esc(amazon_url(key))}" '
-            f'rel="sponsored nofollow noopener" target="_blank">Get the book on Amazon</a></li>')
+    note = b.get("note") or "Get the book"
+    return (f'<li><div class="t"><strong>{esc(b["title"])}</strong><span class="a">by {esc(b["author"])}</span></div>'
+            f'<a class="bk-cta" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank" '
+            f'aria-label="{esc(b["title"])} on Amazon: {esc(note)}">{esc(note)}<small>on Amazon</small></a></li>')
 
 
 def books_section(vid):
@@ -134,7 +146,7 @@ def books_section(vid):
         return ""
     head = "Book from this video" if len(keys) == 1 else "Books from this video"
     return (f'<section class="vp-books" style="margin:34px 0;padding:22px 24px;border-radius:14px;background:#faf6e8;color:#111">'
-            f'<h2 style="margin:0 0 14px;font-size:26px">{head}</h2><ul style="list-style:none;padding:0;margin:0">'
+            f'<h2 style="margin:0 0 14px;font-size:26px">{head}</h2><ul class="bk">'
             + "".join(book_row(k) for k in keys)
             + f'</ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">{DISCLOSE}</p></section>')
 
@@ -151,7 +163,7 @@ def books_page():
                         ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books from the videos", "url": url}),
                         cf=CF, fw="100%", ar="16/9"),
             "<h1>Books from the videos</h1>",
-            f'<p class="vp-meta">Every book I mention, one tap to Amazon. {DISCLOSE}</p>', '<ul style="list-style:none;padding:0">']
+            f'<p class="vp-meta">Every book I mention, with a note on what it helps you change. {DISCLOSE}</p>', '<ul class="bk">']
     for k in BOOKS["books"]:
         if k in byb:
             body.append(book_row(k))
