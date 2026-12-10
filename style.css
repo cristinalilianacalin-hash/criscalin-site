@@ -358,3 +358,6 @@ html,body{overflow-x:clip}
 .tree-teaser:hover .gbtn,.tree-teaser:focus-visible .gbtn{background:linear-gradient(115deg,#c9a24a,#f6e3a1);color:#121211}
 @media(max-width:520px){.tree-teaser{grid-template-columns:96px 1fr;gap:14px;padding:14px}}
 @media(prefers-reduced-motion:reduce){.tt-br{animation:none;stroke-dashoffset:0}.tt-lf{animation:none}}
+
+section[id],.longs-h{scroll-margin-top:76px}
+.stage-btns{display:flex;flex-wrap:wrap;gap:10px}

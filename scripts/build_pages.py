@@ -440,6 +440,60 @@ def video_page(v, is_short, others):
     return "\n".join(body)
 
 
+VX_CSS = """<style>
+.vp-wide{max-width:1180px}
+.vx-hero{text-align:center;padding:18px 0 8px}
+.vx-kick{display:block;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#c9a24a;margin-bottom:14px}
+.vx-hero h1{font-size:clamp(34px,5.6vw,66px);line-height:1.02;margin:0 auto;max-width:15em}
+.vx-hero p{font-family:var(--serif,Georgia,serif);font-size:clamp(18px,2vw,22px);color:#dcd8cf;margin:16px auto 0;max-width:30em}
+.vx-orn{display:block;height:1px;margin:26px auto 12px;width:min(320px,60%);background:linear-gradient(90deg,transparent,#c9a24a,transparent);position:relative}
+.vx-orn::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:#c9a24a;transform:translateX(-50%) rotate(45deg)}
+.vx-count{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.vx-h{display:flex;align-items:center;gap:16px;margin:54px 0 22px;font-size:13px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#f6e3a1}
+.vx-h::before,.vx-h::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(201,162,74,.55))}
+.vx-h::after{background:linear-gradient(270deg,transparent,rgba(201,162,74,.55))}
+.vx-card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--paper);border-radius:16px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(170deg,#f6e3a1,#c9a24a 40%,rgba(201,162,74,.16)) border-box;transition:transform .25s ease,box-shadow .25s ease}
+.vx-card:hover,.vx-card:focus-within{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 28px rgba(201,162,74,.14)}
+.vx-th{position:relative;display:block;background:#0b0b0a}
+.vx-th img{display:block;width:100%;object-fit:cover}
+.vx-th::after{content:"";position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(14,14,14,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23f6e3a1'/%3E%3C/svg%3E") 55% 50%/20px no-repeat;border:1px solid #c9a24a;transition:transform .2s ease,background-color .2s}
+.vx-card:hover .vx-th::after{transform:scale(1.12);background-color:rgba(201,162,74,.9)}
+.vx-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.vx-t{font-weight:700;line-height:1.28;font-size:15.5px}
+.vx-book{margin-top:auto;font-size:12.5px;color:#c9a24a;text-decoration:none;letter-spacing:.03em}
+.vx-book:hover{color:#f6e3a1;text-decoration:underline}
+.vx-feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0}
+.vx-feat .vx-th img{aspect-ratio:16/9}
+.vx-feat .vx-body{padding:26px 28px;justify-content:center}
+.vx-feat .vx-t{font-size:clamp(21px,2.4vw,30px);line-height:1.15}
+.vx-new{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#c9a24a}
+.vx-longs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.vx-longs .vx-th img{aspect-ratio:16/9}
+.vx-shorts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vx-shorts .vx-th img{aspect-ratio:9/16}
+.vx-shorts .vx-t{font-size:14.5px}
+.vx-tree{display:block;margin:56px 0 0;text-align:center;text-decoration:none;color:#dcd8cf;font-family:var(--serif,Georgia,serif);font-size:19px}
+.vx-tree b{display:block;font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;font-size:38px;color:#f6e3a1;margin-bottom:6px}
+.vx-tree span{border-bottom:1px solid rgba(201,162,74,.6)}
+.vx-tree:hover span{color:#f6e3a1}
+@media(max-width:900px){.vx-shorts{grid-template-columns:repeat(3,minmax(0,1fr))}.vx-feat{grid-template-columns:1fr}}
+@media(max-width:620px){.vx-shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vx-longs{grid-template-columns:1fr}.vx-body{padding:12px 12px 14px}}
+@media(prefers-reduced-motion:reduce){.vx-card{transition:none}.vx-card:hover{transform:none}}
+</style>"""
+
+
+def vx_card(v, featured=False):
+    keys = [k for k in BOOKS["videos"].get(v["id"], []) if k in BOOKS["books"]]
+    book = ""
+    if keys:
+        k = keys[0]
+        book = f'<a class="vx-book" href="/books/{book_slug(k)}/">&#128214; {esc(BOOKS["books"][k]["title"])}</a>'
+    new = '<span class="vx-new">Newest talk</span>' if featured else ""
+    return (f'<li><div class="vx-card{" vx-feat" if featured else ""}"><a class="vx-th" href="/videos/{v["id"]}/" aria-label="{esc(v["title"])}">'
+            f'<img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>'
+            f'<div class="vx-body">{new}<a class="vx-t" href="/videos/{v["id"]}/" style="color:inherit;text-decoration:none">{esc(v["title"])}</a>{book}</div></div></li>')
+
+
 def index_page(shorts, longs):
     url = f"{SITE}/videos/"
     desc = ("All videos by Cris Calin: full-length talks and short, practical ideas about leaders, "
@@ -449,14 +503,21 @@ def index_page(shorts, longs):
     body = [HEAD.format(title="All videos | Cris Calin", desc=esc(desc), url=url, ogtype="website",
                         ogtitle="All videos by Cris Calin", image=f"{SITE}/img/og-2026.jpg",
                         ld=json.dumps(ld), cf=CF, fw="100%", ar="16/9"),
-            "<h1>All videos</h1>",
-            '<p class="vp-meta">Small steps you can use at work tomorrow. Better than yesterday.</p>', NEWS]
+            VX_CSS,
+            '<div class="vx-hero"><span class="vx-kick">The videos</span>'
+            '<h1>Better than yesterday, one idea at a time.</h1>'
+            '<p>Small, honest steps for the hard moments at work. Watch one tonight, use it tomorrow.</p>'
+            '<i class="vx-orn"></i>'
+            f'<span class="vx-count">{len(longs)} full talks &middot; {len(shorts)} shorts</span></div>']
     if longs:
-        body += ["<h2>Full videos</h2>", '<ul class="vp-list">', *map(card, longs), "</ul>"]
+        body += ['<h2 class="vx-h">Full talks</h2>', f'<ul style="list-style:none;padding:0;margin:0">{vx_card(longs[0], True)}</ul>']
+        if len(longs) > 1:
+            body += ['<ul class="vx-longs">', *[vx_card(v) for v in longs[1:]], "</ul>"]
     if shorts:
-        body += ["<h2>Shorts</h2>", '<ul class="vp-list">', *map(card, shorts), "</ul>"]
+        body += ['<h2 class="vx-h">One minute, one idea</h2>', '<ul class="vx-shorts">', *[vx_card(v) for v in shorts], "</ul>"]
+    body += ['<a class="vx-tree" href="/books/"><b>Every idea grows from a book.</b><span>Walk the tree of books</span></a>', NEWS]
     body.append(FOOT.format(year=date.today().year))
-    return "\n".join(body)
+    return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-wide">', 1)
 
 
 def sitemap(entries):

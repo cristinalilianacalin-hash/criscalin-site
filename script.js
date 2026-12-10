@@ -105,3 +105,25 @@ fetch('videos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(
 var days=Math.floor((Date.now()-new Date(v.published).getTime())/864e5);
 el.textContent= days<=0?'\u25B6 New short today':(days===1?'\u25B6 New short from yesterday':(days<8?'\u25B6 New short, '+days+' days ago':'\u25B6 Latest short'));}).catch(function(){});
 el.addEventListener('click',function(){var b=document.querySelector('#shorts .short-play');if(b)b.click();else location.hash='#videos';});})();
+
+/* Menu anchors: load lazy images first so the layout stops shifting, then land exactly on the section. */
+(function(){
+  document.querySelectorAll('.top a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t)return;
+      e.preventDefault();
+      document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager';});
+      var go=function(smooth){
+        var y=t.getBoundingClientRect().top+window.scrollY-76;
+        window.scrollTo({top:y,behavior:smooth?'smooth':'auto'});
+      };
+      go(true);
+      [500,1000,1800].forEach(function(ms){setTimeout(function(){
+        var d=t.getBoundingClientRect().top-76;
+        if(Math.abs(d)>6)go(false);
+      },ms);});
+      history.replaceState(null,'',a.getAttribute('href'));
+    });
+  });
+})();
