@@ -57,6 +57,8 @@ HEAD = """<!DOCTYPE html>
 .bk li{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}}
 .bk .t{{min-width:0}}.bk strong{{display:block;font-weight:700;font-size:23px;line-height:1.2}}
 .bk .a{{display:block;opacity:.65;font-size:16px;margin-top:1px}}
+.bk .bk-why{{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--y);text-decoration:none;border-bottom:1px solid rgba(255,204,26,.4)}}
+.bk .bk-why:hover{{border-bottom-color:var(--y)}}
 .bk-cta{{flex:none;width:330px;text-decoration:none;font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;font-size:27px;line-height:1;color:var(--y);border:1.5px solid rgba(255,204,26,.6);border-radius:999px;padding:7px 18px 6px;text-align:center;transition:background-color .15s,border-color .15s,color .15s}}
 .bk-cta:hover,.bk-cta:focus-visible{{background:var(--y);color:var(--k);border-color:var(--y)}}
 .bk-cta small{{display:block;font-family:var(--display);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-top:2px}}
@@ -132,10 +134,11 @@ def amazon_url(key):
     return f"https://www.amazon.com/dp/{b['asin']}?tag={BOOKS['tag']}"
 
 
-def book_row(key):
+def book_row(key, vid=None):
     b = BOOKS["books"][key]
     note = b.get("note") or "Get the book"
-    return (f'<li><div class="t"><strong>{esc(b["title"])}</strong><span class="a">by {esc(b["author"])}</span></div>'
+    why = f'<a class="bk-why" href="/videos/{vid}/">&#9654; Hear why I picked it</a>' if vid else ""
+    return (f'<li><div class="t"><strong>{esc(b["title"])}</strong><span class="a">by {esc(b["author"])}</span>{why}</div>'
             f'<a class="bk-cta" href="{esc(amazon_url(key))}" rel="sponsored nofollow noopener" target="_blank" '
             f'aria-label="{esc(b["title"])} on Amazon: {esc(note)}">{esc(note)}<small>Buy on Amazon</small></a></li>')
 
@@ -166,7 +169,7 @@ def books_page():
             f'<p class="vp-meta">The books behind my <a href="/videos/">videos</a>, each with the habit it helps you build. {DISCLOSE}</p>', '<ul class="bk">']
     for k in BOOKS["books"]:
         if k in byb:
-            body.append(book_row(k))
+            body.append(book_row(k, byb[k][0]))
     body.append("</ul>")
     body.append(FOOT.format(year=date.today().year))
     return "\n".join(body)
