@@ -176,6 +176,135 @@ def books_section(vid):
             + f'</ul><p style="margin:6px 0 0;font-size:14px;opacity:.75">{DISCLOSE}</p></section>')
 
 
+
+import math, random
+
+
+def _bez(p0, p1, p2, p3, t):
+    u = 1 - t
+    x = u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0]
+    y = u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1]
+    dx = 3*u*u*(p1[0]-p0[0]) + 6*u*t*(p2[0]-p1[0]) + 3*t*t*(p3[0]-p2[0])
+    dy = 3*u*u*(p1[1]-p0[1]) + 6*u*t*(p2[1]-p1[1]) + 3*t*t*(p3[1]-p2[1])
+    return x, y, dx, dy
+
+
+BRANCHES = [  # (p0, c1, c2, p3, leaf t values)  bottom to top, left/right interleaved
+    ((498, 790), (420, 770), (330, 745), (225, 775), (.42, .72, 1.0)),
+    ((505, 780), (590, 760), (680, 735), (785, 765), (.42, .72, 1.0)),
+    ((503, 690), (420, 660), (320, 610), (195, 615), (.4, .7, 1.0)),
+    ((498, 680), (580, 650), (690, 600), (805, 605), (.4, .7, 1.0)),
+    ((502, 595), (430, 545), (340, 495), (250, 440), (.6, 1.0)),
+    ((500, 585), (570, 535), (660, 485), (750, 435), (.6, 1.0)),
+    ((500, 505), (440, 445), (390, 385), (335, 300), (.6, 1.0)),
+    ((500, 500), (560, 440), (620, 370), (680, 290), (.6, 1.0)),
+    ((500, 425), (460, 355), (430, 285), (402, 205), (.6, 1.0)),
+    ((500, 420), (540, 350), (570, 275), (598, 195), (.6, 1.0)),
+]
+TRUNK = "M500 885 C488 770 522 650 502 535 C490 455 505 380 500 285"
+
+
+def tree_page_body():
+    order = [k for k in BOOKS["books"] if any(k in v for v in BOOKS["videos"].values())]
+    vids = {}
+    for vid, keys in BOOKS["videos"].items():
+        for k in keys:
+            vids.setdefault(k, vid)
+    paths = [f'<path class="br" pathLength="1" d="{TRUNK}" style="--d:0s;stroke-width:8"/>']
+    leaves, slots = [], []
+    for i, (p0, c1, c2, p3, ts) in enumerate(BRANCHES):
+        d = f"M{p0[0]} {p0[1]} C{c1[0]} {c1[1]} {c2[0]} {c2[1]} {p3[0]} {p3[1]}"
+        paths.append(f'<path class="br" pathLength="1" d="{d}" style="--d:{.25 + i*.12:.2f}s;stroke-width:{4 if i < 4 else 3}"/>')
+        for j, t in enumerate(ts):
+            x, y, dx, dy = _bez(p0, c1, c2, p3, t)
+            base = math.degrees(math.atan2(dx, -dy))
+            side = -1 if j % 2 == 0 else 1
+            slots.append((x, y, base + side*52 + (12 if p3[0] > 500 else -12)*0))
+    # trunk tip leaf
+    slots.append((500, 285, 0))
+    slots = slots[:len(order)]
+    rnd = random.Random(7)
+    data = []
+    for n, (k, (x, y, a)) in enumerate(zip(order, slots)):
+        b = BOOKS["books"][k]
+        data.append({"t": b["title"], "a": b["author"], "n": b.get("note", ""), "u": amazon_url(k), "v": f"/videos/{vids[k]}/"})
+        sc = 1.15 + rnd.random()*.35
+        leaves.append(
+            f'<g class="leaf" data-i="{n}" tabindex="0" role="button" aria-label="{esc(b["title"])} by {esc(b["author"])}" '
+            f'transform="translate({x:.1f} {y:.1f}) rotate({a:.1f}) scale({sc:.2f})" style="--d:{rnd.random()*5:.1f}s">'
+            f'<title>{esc(b["title"])}</title><path class="lf" d="M0 0C9-7 9-21 0-32C-9-21-9-7 0 0Z"/><path class="vein" d="M0-2V-26"/>'
+            f'<circle class="ring" cy="-16" r="8"/><circle class="hit" cy="-15" r="19"/></g>')
+    sparks = "".join(f'<circle class="sp" cx="{rnd.randint(60,940)}" cy="{rnd.randint(60,860)}" r="{rnd.choice([1,1.3,1.8])}" style="--d:{rnd.random()*6:.1f}s"/>' for _ in range(46))
+    ground = '<path class="br" pathLength="1" d="M300 890 C400 876 450 892 500 886 C560 880 620 892 700 888" style="--d:.1s;stroke-width:2"/>'
+    svg = (f'<svg class="tree" viewBox="0 0 1000 920" role="group" aria-label="A golden tree. Each leaf is a book. Select a leaf to see it.">'
+           '<defs><linearGradient id="gold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a6a25"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#f6e3a1"/></linearGradient></defs>'
+           f'{sparks}{ground}{"".join(paths)}{"".join(leaves)}'
+           '<text class="cap" x="500" y="915" text-anchor="middle">YOU, TODAY</text><text class="cap top" x="500" y="150" text-anchor="middle">BETTER THAN YESTERDAY</text></svg>')
+    sr = "".join(f'<li>{esc(d["t"])} by {esc(d["a"])}: <a href="{esc(d["u"])}" rel="sponsored nofollow noopener">Buy on Amazon</a>, <a href="{d["v"]}">watch why I picked it</a></li>' for d in data)
+    js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    css = """<style>
+.vp-wide{max-width:1180px}
+.tw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:20px;align-items:center;margin-top:8px}
+.tree{width:100%;height:auto;display:block;overflow:visible}
+.br{fill:none;stroke:url(#gold);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:grow 2.2s ease forwards;animation-delay:var(--d)}
+@keyframes grow{to{stroke-dashoffset:0}}
+.sp{fill:#f6e3a1;opacity:0;animation:tw 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{0%,100%{opacity:0}50%{opacity:.7}}
+.leaf{cursor:pointer;outline:none}
+.lf{fill:#c9a24a;fill-opacity:.85;stroke:#f6e3a1;stroke-width:.8;transform-origin:0 0;opacity:0;animation:pop .8s ease forwards,glow 4.5s ease-in-out infinite;animation-delay:calc(1.6s + var(--d)*.2),calc(2.6s + var(--d))}
+.vein{stroke:#f6e3a1;stroke-width:.7;fill:none;opacity:.6}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 1px rgba(246,227,161,.3))}50%{filter:drop-shadow(0 0 5px rgba(246,227,161,.75))}}
+.leaf:hover .lf,.leaf:focus-visible .lf{transform:scale(1.3);fill:#f6e3a1}
+.leaf.on .lf{fill:#fff3c4;fill-opacity:1;transform:scale(1.35);animation:none;opacity:1;filter:drop-shadow(0 0 9px #ffe08a) drop-shadow(0 0 20px rgba(255,204,26,.7))}
+.ring{fill:none;stroke:#ffe08a;stroke-width:1.2;opacity:0}
+.leaf.on .ring{animation:ring 1.4s ease-out}
+@keyframes ring{from{opacity:.9;r:6}to{opacity:0;r:42}}
+.hit{fill:transparent}
+.cap{font-family:var(--display);font-size:15px;letter-spacing:.35em;fill:#c9a24a;opacity:0;animation:capin 1.6s ease forwards 2.4s}
+.cap.top{font-size:18px;animation-delay:3.4s;fill:#f6e3a1}
+@keyframes capin{to{opacity:.85}}
+.leaf.seen:not(.on) .lf{fill:#f6e3a1;fill-opacity:1;animation:none;opacity:1;filter:drop-shadow(0 0 7px rgba(255,224,138,.85))}
+.cnt{display:block;margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--g1)}
+.tp{--g1:#f6e3a1;--g2:#c9a24a;position:relative;min-height:360px;padding:70px 30px 44px;border-radius:190px 190px 22px 22px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(180deg,#f6e3a1,#c9a24a 45%,rgba(201,162,74,.12)) border-box;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 0 40px rgba(201,162,74,.12)}
+.tp .hint{font-family:"Great Vibes","Segoe Script",cursive;font-size:34px;line-height:1.1;color:var(--g1);margin:0}
+.tp .hint small{display:block;font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.tp .note{font-family:"Great Vibes","Segoe Script",cursive;font-size:35px;line-height:1.06;color:var(--g1);margin:0 auto 4px;max-width:8.5em}
+.tp .orn{display:block;height:1px;margin:2px auto;width:70%;background:linear-gradient(90deg,transparent,var(--g2),transparent);position:relative}
+.tp .orn::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;background:var(--g2);transform:translateX(-50%) rotate(45deg)}
+.tp strong{display:block;font-size:21px;line-height:1.2}.tp .au{opacity:.6;font-size:14px;letter-spacing:.03em}
+.tp .act{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+.tp .b{display:inline-flex;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding:11px 22px;border-radius:999px;color:var(--g1);border:1px solid var(--g2);transition:background-color .2s,color .2s,box-shadow .2s}
+.tp .b:hover,.tp .b:focus-visible{background:linear-gradient(115deg,var(--g2),var(--g1));color:#121211;box-shadow:0 0 22px rgba(201,162,74,.35)}
+.tp .v{color:var(--paper);opacity:.85;text-decoration:none;font-size:14px;border-bottom:1px solid rgba(201,162,74,.5);padding:11px 4px}
+.tp .v:hover{opacity:1;color:var(--g1)}
+.tp .cnt{margin-top:10px}
+.tp .sw{animation:swap .55s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:820px){.tw{grid-template-columns:1fr}.tp{min-height:0;padding:64px 22px 34px}}
+@media(prefers-reduced-motion:reduce){.br{animation:none;stroke-dashoffset:0}.lf{animation:none;opacity:1}.sp{animation:none;opacity:.4}.leaf.on .ring{animation:none}}
+</style>
+<noscript><style>.sr{position:static;width:auto;height:auto;clip:auto;white-space:normal}.br{stroke-dashoffset:0;animation:none}.lf{opacity:1;animation:none}</style></noscript>"""
+    script = """<script>(function(){var D=%s;var tp=document.getElementById('tp');var cur=-1;
+function show(i,pulse){if(i===cur&&!pulse)return;cur=i;var d=D[i];
+document.querySelectorAll('.leaf.on').forEach(function(e){e.classList.remove('on')});
+var lf=document.querySelector('.leaf[data-i="'+i+'"]');if(lf){void lf.getBoundingClientRect();lf.classList.add('on','seen')}
+var n=document.querySelectorAll('.leaf.seen').length;
+tp.innerHTML='';var w=document.createElement('div');w.className='sw';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+w.appendChild(el('p','note',d.n));w.appendChild(el('i','orn'));
+var t=el('div');t.appendChild(el('strong','',d.t));t.appendChild(el('span','au','by '+d.a));w.appendChild(t);
+var a=el('div','act');var b=el('a','b','Buy on Amazon');b.href=d.u;b.rel='sponsored nofollow noopener';b.target='_blank';a.appendChild(b);
+var v=el('a','v','\\u25B6  Hear why I picked it');v.href=d.v;a.appendChild(v);w.appendChild(a);w.appendChild(el('span','cnt',n+' of '+D.length+' leaves lit'));tp.appendChild(w)}
+document.querySelectorAll('.leaf').forEach(function(l){var i=+l.getAttribute('data-i');
+l.addEventListener('click',function(){show(i,true)});l.addEventListener('mouseenter',function(){show(i)});l.addEventListener('focus',function(){show(i)});
+l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i,true)}})});
+})();</script>""" % js
+    return (css + '<div class="tw"><div>' + svg + '</div><div class="tp" id="tp" aria-live="polite"><p class="hint">Touch a leaf.<small>Every leaf is a book that helped me grow</small></p></div></div>'
+            f'<ul class="sr">{sr}</ul>' + script)
+
+
 def books_page():
     url = f"{SITE}/books/"
     desc = "Books for growing a little every day, all recommended in Cris Calin's videos, each with a note on the habit it helps you build."
@@ -188,11 +317,8 @@ def books_page():
                         ld=json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Better than yesterday, one page at a time", "url": url}),
                         cf=CF, fw="100%", ar="16/9"),
             "<h1>Better than yesterday, one page at a time.</h1>", SVGDEF,
-            f'<p class="vp-meta">The books behind my <a href="/videos/">videos</a>, each with the habit it helps you build. {DISCLOSE}</p>', '<ul class="bk">']
-    for k in BOOKS["books"]:
-        if k in byb:
-            body.append(book_row(k, byb[k][0]))
-    body.append("</ul>")
+            f'<p class="vp-meta">The books behind my <a href="/videos/">videos</a>, each with the habit it helps you build. {DISCLOSE}</p>', ]
+    body.append(tree_page_body())
     body.append(FOOT.format(year=date.today().year))
     return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-wide">', 1)
 
