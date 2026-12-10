@@ -13,6 +13,7 @@
     {id: "PtCjaA4wqUM", title: "Your micromanager isn't controlling. They're scared."}
   ];
   var list = document.getElementById("shorts");
+  var llist = document.getElementById("longs-list");
   if (!list) return;
 
   var pop = null, popBody = null, lastBtn = null;
@@ -23,7 +24,7 @@
     document.body.style.overflow = "";
     if (lastBtn) lastBtn.focus();
   }
-  function openPop(id, title, btn) {
+  function openPop(id, title, btn, wide) {
     if (!pop) {
       pop = document.createElement("dialog");
       pop.className = "vpop";
@@ -42,6 +43,7 @@
       document.body.appendChild(pop);
     }
     lastBtn = btn;
+    pop.classList.toggle("wide", !!wide);
     var f = document.createElement("iframe");
     f.className = "short-frame";
     f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0";
@@ -60,10 +62,11 @@
 
   function valid(v) { return v && typeof v.id === "string" && /^[\w-]{6,20}$/.test(v.id); }
 
-  function render(videos) {
+  function render(videos, target, wide) {
     videos = (videos || []).filter(valid).slice(0, MAX);
-    if (!videos.length) videos = FALLBACK;
-    list.textContent = "";
+    if (!videos.length && !wide) videos = FALLBACK;
+    target = target || list;
+    target.textContent = "";
     videos.forEach(function (v) {
       var title = (v.title || "Video by Cris Calin").trim();
       var li = document.createElement("li");
@@ -84,15 +87,15 @@
       t.textContent = title;
       btn.appendChild(thumb);
       btn.appendChild(t);
-      btn.addEventListener("click", function () { openPop(v.id, title, btn); });
+      btn.addEventListener("click", function () { openPop(v.id, title, btn, wide); });
       li.appendChild(btn);
-      list.appendChild(li);
+      target.appendChild(li);
     });
   }
 
   fetch("videos.json", {cache: "no-cache"})
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (d) { render(d && d.shorts); })
+    .then(function (d) { render(d && d.shorts); if (llist) { render(d && d.long, llist, true); if (!llist.children.length) { var h = document.getElementById("longs"); if (h) h.hidden = true; } } })
     .catch(function () { render(FALLBACK); });
 })();
 
@@ -100,4 +103,5 @@
 (function(){var el=document.getElementById('latest-tag');if(!el||!window.fetch)return;
 fetch('videos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){var v=(d.shorts||[])[0];if(!v||!v.published)return;
 var days=Math.floor((Date.now()-new Date(v.published).getTime())/864e5);
-el.textContent= days<=0?'New today':(days===1?'New · yesterday':(days<8?'New · '+days+' days ago':'Latest short'));}).catch(function(){});})();
+el.textContent= days<=0?'\u25B6 New short today':(days===1?'\u25B6 New short from yesterday':(days<8?'\u25B6 New short, '+days+' days ago':'\u25B6 Latest short'));}).catch(function(){});
+el.addEventListener('click',function(){var b=document.querySelector('#shorts .short-play');if(b)b.click();else location.hash='#videos';});})();
