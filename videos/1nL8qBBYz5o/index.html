@@ -34,15 +34,17 @@
 .vp-list img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .vp-list span{display:block;margin-top:8px;font-weight:600;line-height:1.25}
 .vp-wide{max-width:1120px}
-.bk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.bk li{--g1:#f6e3a1;--g2:#c9a24a;--g3:#8a6a25;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:290px;padding:34px 32px 28px;border-radius:6px;border:1px solid transparent;background:linear-gradient(#121211,#0c0c0b) padding-box,linear-gradient(115deg,var(--g3),var(--g1),var(--g2),var(--g3),var(--g1)) border-box;background-size:auto,300% 100%;color:var(--paper);animation:bkshine 9s linear infinite;transition:transform .3s ease,box-shadow .3s ease}
-@keyframes bkshine{to{background-position:0 0,-300% 0}}
+.bk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 28px;align-items:start}
+.bk li{--g1:#f6e3a1;--g2:#c9a24a;--g3:#8a6a25;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:300px;padding:62px 30px 40px;border-radius:190px 190px 22px 22px;border:1px solid transparent;background:linear-gradient(#141412,#0d0d0c) padding-box,linear-gradient(180deg,var(--g1),var(--g2) 45%,rgba(201,162,74,.12)) border-box;color:var(--paper);transition:transform .3s ease,box-shadow .3s ease}
+@keyframes bkglow{0%,100%{box-shadow:0 0 0 rgba(201,162,74,0)}50%{box-shadow:0 0 34px rgba(201,162,74,.16)}}
+.bk li{animation:bkglow 7s ease-in-out infinite}
+.bk li:nth-child(3n+2){margin-top:46px;animation-delay:-2s}.bk li:nth-child(3n+3){margin-top:18px;animation-delay:-4s}
 .bk li:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,74,.25)}
 .bk .fl{position:absolute;width:62px;height:62px;color:var(--g2);fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.85;pointer-events:none}
-.bk .fl.a1{top:7px;left:7px}.bk .fl.a2{right:7px;bottom:7px;transform:rotate(180deg)}
+.bk .fl.a1{bottom:8px;left:8px;transform:rotate(-90deg)}.bk .fl.a2{right:8px;bottom:8px;transform:rotate(180deg)}
 .bk li:hover .fl{animation:bkdraw 1.6s ease both;color:var(--g1)}
 @keyframes bkdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.bk .note{margin:0;font-family:"Great Vibes","Segoe Script",cursive;font-size:36px;line-height:1.05;color:var(--g1);max-width:11em;text-align:center;align-self:center;padding-top:6px}
+.bk .note{margin:0;font-family:"Great Vibes","Segoe Script",cursive;font-size:36px;line-height:1.05;color:var(--g1);max-width:11em;text-align:center;align-self:center;padding-top:0}
 .bk .orn{display:block;height:1px;margin:0 auto 18px;width:70%;background:linear-gradient(90deg,transparent,var(--g2),transparent);position:relative}
 .bk .orn::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;background:var(--g2);transform:translateX(-50%) rotate(45deg)}
 .bk .t{text-align:center}
@@ -55,8 +57,9 @@
 .bk-cta.vid:hover,.bk-cta.vid:focus-visible{opacity:1;color:var(--g1);background:none;box-shadow:none;border-bottom-color:var(--g1)}
 .vp-books{background:#0e0e0e!important;color:var(--paper)!important}
 .vp-books h2,.vp-books p{color:var(--paper)}
+@media(max-width:720px){.bk li,.bk li:nth-child(n){margin-top:0}}
 @media(max-width:520px){.bk{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.bk li,.bk li:hover .fl{animation:none}.bk li{transition:none}}
+@media(prefers-reduced-motion:reduce){.bk li,.bk li:hover .fl{animation:none!important}.bk li{transition:none}}
 .vp h2{font-size:28px;margin:44px 0 16px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The most impressive candidate is often the riskiest hire", "description": "A short, practical idea about people at work by Cris Calin: 20 years of leading teams and delivery across Europe, the US and Asia. Better than yesterday.", "thumbnailUrl": ["https://i.ytimg.com/vi/1nL8qBBYz5o/hqdefault.jpg"], "embedUrl": "https://www.youtube-nocookie.com/embed/1nL8qBBYz5o", "contentUrl": "https://www.youtube.com/shorts/1nL8qBBYz5o", "url": "https://criscalin.com/videos/1nL8qBBYz5o/", "inLanguage": "en", "author": {"@type": "Person", "name": "Cris Calin", "url": "https://criscalin.com/"}, "uploadDate": "2026-11-23T00:00:00Z"}</script>
