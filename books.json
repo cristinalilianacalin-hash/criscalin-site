@@ -150,6 +150,18 @@
    "author": "Steve Peters",
    "asin": "039916359X",
    "note": "Calm your inner chimp."
+  },
+  "FD": {
+   "title": "The Five Dysfunctions of a Team",
+   "author": "Patrick Lencioni",
+   "asin": "0787960756",
+   "note": "Trust first. The rest follows."
+  },
+  "DTL": {
+   "title": "Dare to Lead",
+   "author": "Brené Brown",
+   "asin": "0399592520",
+   "note": "Be brave with your words."
   }
  },
  "videos": {
@@ -202,10 +214,11 @@
    "EA"
   ],
   "1nL8qBBYz5o": [
-   "WHO"
+   "FD"
   ],
   "nvuOUR2dVsc": [
-   "CHAT"
+   "DTL",
+   "CC"
   ],
   "ekINMQW9bBo": [
    "AH"
