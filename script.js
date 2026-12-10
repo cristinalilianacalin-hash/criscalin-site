@@ -77,10 +77,11 @@
       var thumb = document.createElement("span");
       thumb.className = "short-thumb";
       var img = document.createElement("img");
-      img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+      img.src = "https://i.ytimg.com/vi/" + v.id + "/" + (wide ? "maxresdefault" : "oar2") + ".jpg";
+      img.onerror = function () { img.onerror = null; img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; };
       img.alt = "";
       img.loading = "lazy";
-      img.width = 480; img.height = 360;
+      img.width = wide ? 1280 : 720; img.height = wide ? 720 : 1280;
       thumb.appendChild(img);
       var t = document.createElement("span");
       t.className = "short-title";

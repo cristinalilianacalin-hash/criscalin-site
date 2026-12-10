@@ -397,16 +397,26 @@ def book_page(key, vids_of):
     return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-narrow">', 1)
 
 
+def yt_thumb(vid, short):
+    """Highest-resolution YouTube poster: oar2 is a true 1080x1920 frame for Shorts, maxresdefault 1280x720 for long videos."""
+    return f"https://i.ytimg.com/vi/{vid}/{'oar2' if short else 'maxresdefault'}.jpg"
+
+
+def thumb_img(vid, short, w, h):
+    fb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+    return (f'<img src="{yt_thumb(vid, short)}" alt="" loading="lazy" width="{w}" height="{h}" '
+            f'onerror="this.onerror=null;this.src=\'{fb}\'">')
+
+
 def card(v):
-    return (f'<li><a href="/videos/{v["id"]}/"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" '
-            f'alt="" loading="lazy" width="480" height="360"><span>{esc(v["title"])}</span></a></li>')
+    return (f'<li><a href="/videos/{v["id"]}/">' + thumb_img(v["id"], True, 720, 1280) + f'<span>{esc(v["title"])}</span></a></li>')
 
 
 def video_page(v, is_short, others):
     vid, title = v["id"], v["title"] or "Video by Cris Calin"
     url = f"{SITE}/videos/{vid}/"
     desc = short_desc(v.get("description")) if (v.get("description") or "").strip() else (main_idea(v) or FALLBACK)
-    thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+    thumb = yt_thumb(vid, is_short)
     watch = f"https://www.youtube.com/shorts/{vid}" if is_short else f"https://www.youtube.com/watch?v={vid}"
     ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": title,
           "description": desc, "thumbnailUrl": [thumb],
@@ -481,7 +491,7 @@ VX_CSS = """<style>
 </style>"""
 
 
-def vx_card(v, featured=False):
+def vx_card(v, featured=False, short=False):
     keys = [k for k in BOOKS["videos"].get(v["id"], []) if k in BOOKS["books"]]
     book = ""
     if keys:
@@ -489,7 +499,7 @@ def vx_card(v, featured=False):
         book = f'<a class="vx-book" href="/books/{book_slug(k)}/">&#128214; {esc(BOOKS["books"][k]["title"])}</a>'
     new = '<span class="vx-new">Newest talk</span>' if featured else ""
     return (f'<li><div class="vx-card{" vx-feat" if featured else ""}"><a class="vx-th" href="/videos/{v["id"]}/" aria-label="{esc(v["title"])}">'
-            f'<img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>'
+            + thumb_img(v["id"], short, 720 if short else 1280, 1280 if short else 720) + '</a>'
             f'<div class="vx-body">{new}<a class="vx-t" href="/videos/{v["id"]}/" style="color:inherit;text-decoration:none">{esc(v["title"])}</a>{book}</div></div></li>')
 
 
@@ -513,7 +523,7 @@ def index_page(shorts, longs):
         if len(longs) > 1:
             body += ['<ul class="vx-longs">', *[vx_card(v) for v in longs[1:]], "</ul>"]
     if shorts:
-        body += ['<h2 class="vx-h">One minute, one idea</h2>', '<ul class="vx-shorts">', *[vx_card(v) for v in shorts], "</ul>"]
+        body += ['<h2 class="vx-h">One minute, one idea</h2>', '<ul class="vx-shorts">', *[vx_card(v, short=True) for v in shorts], "</ul>"]
     body += ['<a class="vx-tree" href="/books/"><b>Every idea grows from a book.</b><span>Walk the tree of books</span></a>', NEWS]
     body.append(FOOT.format(year=date.today().year))
     return "\n".join(body).replace('<main class="vp">', '<main class="vp vp-wide">', 1)
