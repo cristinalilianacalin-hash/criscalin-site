@@ -162,6 +162,12 @@
    "author": "Brené Brown",
    "asin": "0399592520",
    "note": "Be brave with your words."
+  },
+  "PFE": {
+   "title": "The Power of Full Engagement",
+   "author": "Jim Loehr & Tony Schwartz",
+   "asin": "0743226755",
+   "note": "Manage your energy, not just your time."
   }
  },
  "videos": {
@@ -256,6 +262,9 @@
   ],
   "PzPtg_cgg3Q": [
    "LIST"
+  ],
+  "ZHPJ5gHenYM": [
+   "PFE"
   ]
  }
 }
