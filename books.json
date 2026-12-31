@@ -168,6 +168,36 @@
    "author": "Jim Loehr & Tony Schwartz",
    "asin": "0743226755",
    "note": "Manage your energy, not just your time."
+  },
+  "PP": {
+   "title": "The Progress Principle",
+   "author": "Teresa Amabile and Steven Kramer",
+   "asin": "142219857X",
+   "note": "Small wins at work lift everything else."
+  },
+  "SC": {
+   "title": "Self-Compassion",
+   "author": "Kristin Neff",
+   "asin": "0061733520",
+   "note": "Be kind to yourself after a setback."
+  },
+  "THX": {
+   "title": "Thanks! How Practicing Gratitude Can Make You Happier",
+   "author": "Robert Emmons",
+   "asin": "0547085737",
+   "note": "Gratitude, written down, changes what you notice."
+  },
+  "RPT": {
+   "title": "Rethinking Positive Thinking",
+   "author": "Gabriele Oettingen",
+   "asin": "1617230235",
+   "note": "Plan for the obstacle before it arrives."
+  },
+  "MHBH": {
+   "title": "Making Habits, Breaking Habits",
+   "author": "Jeremy Dean",
+   "asin": "0738215988",
+   "note": "How long a habit really takes to form."
   }
  },
  "videos": {
