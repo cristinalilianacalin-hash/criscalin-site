@@ -198,6 +198,24 @@
    "author": "Jeremy Dean",
    "asin": "0738215988",
    "note": "How long a habit really takes to form."
+  },
+  "SUB": {
+   "title": "Subtract",
+   "author": "Leidy Klotz",
+   "asin": "1250249864",
+   "note": "Before you add one more thing, try taking one away."
+  },
+  "FIFTH": {
+   "title": "The Fifth Discipline",
+   "author": "Peter Senge",
+   "asin": "0385517254",
+   "note": "See the whole system, not just the part that hurts."
+  },
+  "PRIM": {
+   "title": "Primal Leadership",
+   "author": "Daniel Goleman, Richard Boyatzis and Annie McKee",
+   "asin": "1591391849",
+   "note": "A leader's mood travels through the whole team."
   }
  },
  "videos": {
